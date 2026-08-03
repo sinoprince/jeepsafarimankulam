@@ -3,7 +3,8 @@
   "name": "jeepsafarimankulam",
   "compatibility_date": "2026-08-03",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "exclude": ["node_modules", ".git", ".wrangler", "baileys_auth_info"]
   },
   "observability": {
     "enabled": true
