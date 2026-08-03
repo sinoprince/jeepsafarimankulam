@@ -1,0 +1,17 @@
+{
+  "businessName": "Jeep Safari Mankulam",
+  "upiId": "sinoprince366@okhdfcbank",
+  "gstRate": 18,
+  "adminPassword": "admin123",
+  "telegramBotToken": "",
+  "telegramChatId": "",
+  "adminPhone": "+91 9497178403",
+  "twilioAccountSid": "",
+  "twilioAuthToken": "",
+  "twilioWhatsAppNumber": "whatsapp:+14155238886",
+  "metaInstagramAccessToken": "",
+  "metaInstagramPageId": "",
+  "instagramBotEnabled": true,
+  "whatsappBotEnabled": true,
+  "notifyMethod": "telegram"
+}

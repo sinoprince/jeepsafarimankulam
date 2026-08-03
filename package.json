@@ -1,0 +1,17 @@
+{
+  "name": "safari-business-crm",
+  "version": "1.0.0",
+  "description": "Complete Safari Booking System with UPI GPay QR Code Generator, GST Calculation, and Admin CRM Notifications",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.0.0-rc14",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

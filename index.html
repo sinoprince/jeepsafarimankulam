@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeep Safari Mankulam | Luxury Wilderness & Jungle Expeditions</title>
+  <meta name="description" content="Book premium Mankulam jungle safaris with live instant Google Pay / UPI checkout, automatic GST calculation, and real-time CRM updates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- QRCode.js library for offline/client UPI QR rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="brand-logo">
+      <span class="brand-icon">🚙</span>
+      <span>Jeep Safari Mankulam</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#packages">Safari Packages</a></li>
+      <li><a href="#booking">Book Expedition</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-buttons">
+      <a href="#booking" class="btn btn-primary">Book Now</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home" style="background: linear-gradient(180deg, rgba(15, 28, 21, 0.5) 0%, var(--primary-dark) 100%), url('mankulam_jeep_hero.jpg') center/cover no-repeat;">
+    <div class="hero-content">
+      <span class="hero-badge">🌿 Official Mankulam Jungle Safari</span>
+      <h1>Experience The Wilds Of <span>Mankulam Jungle</span></h1>
+      <p>Embark on customized private off-road jeep safaris across Mankulam's lush forest trails, 33 Waterfall, Anakulam Elephant Dam & Munnar Hidden Sights.</p>
+      <div style="display: flex; gap: 15px; justify-content: center; align-items: center;">
+        <a href="#booking" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.05rem;">
+          <i class="fa-solid fa-compass"></i> Reserve Your Jeep
+        </a>
+        <a href="https://www.instagram.com/jeepsafarimankulam/" target="_blank" class="btn btn-secondary" style="padding: 1rem 2rem; font-size: 1.05rem; border-color: #E1306C; color: #fff;">
+          <i class="fa-brands fa-instagram" style="color: #E1306C; font-size: 1.2rem;"></i> @jeepsafarimankulam
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <h3>99.4%</h3>
+          <p>Wild Elephant & Bison Sightings</p>
+        </div>
+        <div class="stat-item">
+          <h3>15,000+</h3>
+          <p>Happy Adventurers</p>
+        </div>
+        <div class="stat-item">
+          <h3>100%</h3>
+          <p>Verified VIP Permits</p>
+        </div>
+        <div class="stat-item">
+          <h3>Instant</h3>
+          <p>GPay / UPI Payment</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safari Packages Section -->
+  <section class="container" id="packages">
+    <div class="section-title">
+      <h2>Curated Safari Packages & Rates</h2>
+      <p>Select your dream safari itinerary. All rates include expert naturalist guidance and park permits.</p>
+    </div>
+
+    <div class="packages-grid">
+      <!-- Package 1 -->
+      <div class="package-card">
+        <img src="mankulam_waterfall_jeep.jpg" alt="Half Day Mankulam Off-road Safari" class="package-img">
+        <div class="package-body">
+          <span class="package-tag">Popular • 3.5 Hours</span>
+          <h3>Half Day Mankulam Off-Road Safari</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Action-packed 3.5-hour jungle & waterfall off-road adventure for up to 7 members.</p>
+          <ul class="package-features">
+            <li><i class="fa-solid fa-water"></i> 33 Waterfall</li>
+            <li><i class="fa-solid fa-bridge"></i> Hanging Bridge</li>
+            <li><i class="fa-solid fa-truck-monster"></i> Off-Road Jeep Trail</li>
+            <li><i class="fa-solid fa-campground"></i> Tribal Village & Forest Stop</li>
+            <li><i class="fa-solid fa-hippo"></i> Anakulam Check Dam</li>
+            <li><i class="fa-solid fa-water"></i> Perumbankuth Waterfall</li>
+          </ul>
+          <div class="package-price">
+            <div>
+              <span class="price-val">₹3,100</span>
+              <span class="price-unit">/ jeep (Max 7 Guests)</span>
+            </div>
+            <button class="btn btn-outline" onclick="selectPackage('Half Day Mankulam Off-Road Safari', 3100)">
+              Select Package
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Package 2 -->
+      <div class="package-card">
+        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80" alt="Full Day Offroad Safari" class="package-img">
+        <div class="package-body">
+          <span class="package-tag">Full Day • 9 Hours Trip</span>
+          <h3>Full Day Mankulam Off-Road Safari</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Comprehensive 9-hour full-day forest exploration covering 14 exclusive sights & experiences for up to 7 members.</p>
+          <ul class="package-features">
+            <li><i class="fa-solid fa-circle-check"></i> All 7 Half-Day Spots (33 Waterfall, Anakulam, etc.)</li>
+            <li><i class="fa-solid fa-mountain"></i> Tiger Cave & Kayanagiri Waterfall</li>
+            <li><i class="fa-solid fa-tree"></i> Virivara Waterfall & Lush Tea Estate</li>
+            <li><i class="fa-solid fa-eye"></i> Kottakpara View Point</li>
+            <li><i class="fa-solid fa-leaf"></i> Farm Garden Visit</li>
+            <li><i class="fa-solid fa-paw"></i> Elephant Safari Experience</li>
+          </ul>
+          <div class="package-price">
+            <div>
+              <span class="price-val">₹6,000</span>
+              <span class="price-unit">/ jeep (Max 7 Guests)</span>
+            </div>
+            <button class="btn btn-outline" onclick="selectPackage('Full Day Mankulam Off-Road Safari', 6000)">
+              Select Package
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Package 3 -->
+      <div class="package-card">
+        <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80" alt="Munnar Sightseeing" class="package-img">
+        <div class="package-body">
+          <span class="package-tag">Munnar Special • 9 Hours Trip</span>
+          <h3>Munnar Sightseeing & Hidden Places</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Comprehensive 9-hour trip exploring iconic Munnar landmarks, top viewpoints & secret hidden spots in comfort.</p>
+          <ul class="package-features">
+            <li><i class="fa-solid fa-bridge"></i> Glass Bridge</li>
+            <li><i class="fa-solid fa-seedling"></i> Botanical Garden & Rose Garden</li>
+            <li><i class="fa-solid fa-water"></i> Mattupetty Dam & Echo Point</li>
+            <li><i class="fa-solid fa-mountain-sun"></i> Top Station Peak View</li>
+            <li><i class="fa-solid fa-gem"></i> Exclusive Secret Hidden Places</li>
+            <li><i class="fa-solid fa-users"></i> Up to 7 Members per Jeep</li>
+          </ul>
+          <div class="package-price">
+            <div>
+              <span class="price-val">₹6,000</span>
+              <span class="price-unit">/ jeep (Max 7 Guests)</span>
+            </div>
+            <button class="btn btn-outline" onclick="selectPackage('Munnar Sightseeing & Hidden Places', 6000)">
+              Select Package
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Safari & Stay Combo Packages Header -->
+    <div class="section-title" style="margin-top: 5rem; margin-bottom: 2.5rem;">
+      <span class="package-tag" style="font-size: 0.85rem; padding: 0.3rem 1rem;">🏡 All-Inclusive Experience</span>
+      <h2 style="margin-top: 0.5rem;">Resort Stay & Food Combo Packages</h2>
+      <p>Combine your off-road jeep safari with premium forest resort stay & traditional Kerala meals included.</p>
+    </div>
+
+    <div class="packages-grid">
+      <!-- Stay Package 1 -->
+      <div class="package-card" style="border-color: rgba(32, 201, 151, 0.3);">
+        <img src="stay_room1.jpg" alt="Resort Bedroom Stay" class="package-img">
+        <div class="package-body">
+          <span class="package-tag" style="background: rgba(32, 201, 151, 0.15); color: var(--success-green);">1 Night / 2 Days • Complete Resort Package</span>
+          <h3>1N/2D Jungle Resort Stay & Safari Combo</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Complete resort stay & safari package for up to 7 members (Extra guests: ₹2,200/person with no group limit).</p>
+          <ul class="package-features">
+            <li><i class="fa-solid fa-hotel" style="color: var(--success-green);"></i> Forest View Deluxe Room Accommodation</li>
+            <li><i class="fa-solid fa-wifi" style="color: var(--success-green);"></i> Free High-Speed Wi-Fi & Free Parking</li>
+            <li><i class="fa-solid fa-fire" style="color: var(--success-green);"></i> Night Jungle Campfire Included</li>
+            <li><i class="fa-solid fa-truck-monster" style="color: var(--success-green);"></i> Half-Day 3.5-Hour Mankulam Jeep Safari</li>
+          </ul>
+          <div class="package-price">
+            <div>
+              <span class="price-val" style="color: var(--success-green);">₹13,500</span>
+              <span class="price-unit">/ 7 Members (+ ₹2,200 / extra person)</span>
+            </div>
+            <button class="btn btn-outline" style="border-color: var(--success-green); color: var(--success-green);" onclick="selectPackage('1N/2D Jungle Resort Stay & Safari Combo', 13500, true)">
+              Select Combo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stay Package 2 -->
+      <div class="package-card" style="border-color: rgba(32, 201, 151, 0.3);">
+        <img src="stay_room2.jpg" alt="Luxury Villa Suite Stay" class="package-img">
+        <div class="package-body">
+          <span class="package-tag" style="background: rgba(32, 201, 151, 0.15); color: var(--success-green);">2 Nights / 3 Days • Complete Residency Package</span>
+          <h3>2N/3D Premium Residency & Dual Safari Combo</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Complete 2N/3D villa stay: ₹30,000 for up to 7 members | ₹60,000 for up to 14 members (+ ₹4,500/extra person above 14). Includes 1 Full Day Safari, 1 Half Day Safari, 2 Breakfasts & 2 Dinners.</p>
+          <ul class="package-features">
+            <li><i class="fa-solid fa-house-chimney-window" style="color: var(--success-green);"></i> 2 Nights Premium Villa Stay (Free Wi-Fi & Parking)</li>
+            <li><i class="fa-solid fa-utensils" style="color: var(--success-green);"></i> 2 Delicious Breakfasts & 2 Gourmet Dinners Included</li>
+            <li><i class="fa-solid fa-truck-monster" style="color: var(--success-green);"></i> 1 Full-Day (9-Hr) + 1 Half-Day (3.5-Hr) Jeep Safaris</li>
+            <li><i class="fa-solid fa-fire" style="color: var(--success-green);"></i> Night Jungle Campfire & Secret Hidden Sights</li>
+          </ul>
+          <div class="package-price">
+            <div>
+              <span class="price-val" style="color: var(--success-green);">₹30,000</span>
+              <span class="price-unit">/ 7 Members (₹60,000 for 14)</span>
+            </div>
+            <button class="btn btn-outline" style="border-color: var(--success-green); color: var(--success-green);" onclick="selectPackage('2N/3D Premium Residency & Dual Safari Combo', 30000, true)">
+              Select Combo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resort Stay Photo Gallery -->
+    <div class="section-title" style="margin-top: 4rem; margin-bottom: 2rem;">
+      <span class="package-tag" style="font-size: 0.85rem; padding: 0.3rem 1rem; background: rgba(230,184,78,0.15); color: var(--accent-gold);">📸 Real Accommodation Gallery</span>
+      <h3 style="margin-top: 0.5rem; color: var(--text-main); font-size: 1.8rem;">Explore Our Mankulam Stay & Facilities</h3>
+      <p style="color: var(--text-muted);">Spacious mountain view bedrooms, living hall, dining area, and cozy amenities.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 3rem;">
+      <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--card-border);">
+        <img src="stay_room1.jpg" alt="Mountain View Deluxe Room" style="width: 100%; height: 180px; object-fit: cover;">
+        <div style="padding: 0.8rem; background: var(--card-bg); font-size: 0.85rem; text-align: center; color: var(--accent-gold); font-weight: 600;">
+          Mountain View Bedroom & Balcony
+        </div>
+      </div>
+      <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--card-border);">
+        <img src="stay_room2.jpg" alt="Deluxe Double Bed Suite" style="width: 100%; height: 180px; object-fit: cover;">
+        <div style="padding: 0.8rem; background: var(--card-bg); font-size: 0.85rem; text-align: center; color: var(--accent-gold); font-weight: 600;">
+          Comfort Suite Bedroom
+        </div>
+      </div>
+      <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--card-border);">
+        <img src="stay_room3.jpg" alt="Honeymoon / Premium Suite" style="width: 100%; height: 180px; object-fit: cover;">
+        <div style="padding: 0.8rem; background: var(--card-bg); font-size: 0.85rem; text-align: center; color: var(--accent-gold); font-weight: 600;">
+          Honeymoon Decor Room
+        </div>
+      </div>
+      <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--card-border);">
+        <img src="stay_living.jpg" alt="Spacious Living Lounge" style="width: 100%; height: 180px; object-fit: cover;">
+        <div style="padding: 0.8rem; background: var(--card-bg); font-size: 0.85rem; text-align: center; color: var(--accent-gold); font-weight: 600;">
+          Spacious Living Room Lounge
+        </div>
+      </div>
+      <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--card-border);">
+        <img src="stay_dining.jpg" alt="Dining & Kitchen Facility" style="width: 100%; height: 180px; object-fit: cover;">
+        <div style="padding: 0.8rem; background: var(--card-bg); font-size: 0.85rem; text-align: center; color: var(--accent-gold); font-weight: 600;">
+          Dining Hall & Kitchen Facility
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Booking Form & Dynamic GPay UPI QR Generator -->
+  <section class="container" id="booking">
+    <div class="section-title">
+      <h2>Expedition Booking & Instant Checkout</h2>
+      <p>Fill in your contact info, review auto-calculated GST, and scan the dynamic Google Pay QR code to confirm.</p>
+    </div>
+
+    <div class="booking-wrapper">
+      <!-- Customer Information Form -->
+      <form id="safariBookingForm" onsubmit="handleBookingSubmit(event)">
+        <h3 style="margin-bottom: 1.5rem; color: var(--accent-gold); display: flex; align-items: center; gap: 10px;">
+          <i class="fa-solid fa-id-card"></i> 1. Customer Details
+        </h3>
+
+        <div class="form-group">
+          <label for="customerName"><i class="fa-solid fa-user"></i> Full Name *</label>
+          <input type="text" id="customerName" class="form-control" placeholder="e.g. Rahul Sharma" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="phone"><i class="fa-solid fa-phone"></i> Phone Number *</label>
+            <input type="tel" id="phone" class="form-control" placeholder="+91 98765 43210" required>
+          </div>
+          <div class="form-group">
+            <label for="whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp Number *</label>
+            <input type="tel" id="whatsapp" class="form-control" placeholder="+91 98765 43210" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="instagramId"><i class="fa-brands fa-instagram"></i> Instagram Handle / ID (Optional)</label>
+          <input type="text" id="instagramId" class="form-control" placeholder="@username">
+        </div>
+
+        <h3 style="margin: 1.5rem 0 1rem; color: var(--accent-gold); display: flex; align-items: center; gap: 10px;">
+          <i class="fa-solid fa-calendar-check"></i> 2. Safari Preferences
+        </h3>
+
+        <div class="form-group">
+          <label for="selectedPackage"><i class="fa-solid fa-paw"></i> Select Package *</label>
+          <select id="selectedPackage" class="form-control" onchange="updateCalculation()" required>
+            <optgroup label="🚙 Jeep Safari Packages (Flat Jeep Rate)">
+              <option value="Half Day Mankulam Off-Road Safari" data-price="3100" data-type="jeep">Half Day Mankulam Off-Road Safari (3.5 Hrs - ₹3,100/jeep)</option>
+              <option value="Full Day Mankulam Off-Road Safari" data-price="6000" data-type="jeep">Full Day Mankulam Off-Road Safari (9 Hrs - ₹6,000/jeep)</option>
+              <option value="Munnar Sightseeing & Hidden Places" data-price="6000" data-type="jeep">Munnar Sightseeing & Hidden Places (9 Hrs - ₹6,000/jeep)</option>
+            </optgroup>
+            <optgroup label="🏡 Resort Stay & Food Combo Packages (Per Person)">
+              <option value="1N/2D Jungle Resort Stay & Safari Combo" data-price="13500" data-extra="2200" data-type="combo">1N/2D Jungle Resort Stay & Safari Combo (₹13.5k for 7 | ₹27k for 14 + ₹2.2k/extra)</option>
+              <option value="2N/3D Premium Residency & Dual Safari Combo" data-price="30000" data-extra="4500" data-type="combo2">2N/3D Premium Residency & Dual Safari Combo (₹30k for 7 | ₹60k for 14 + ₹4.5k/extra)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="guests"><i class="fa-solid fa-users"></i> Number of Guests *</label>
+            <input type="number" id="guests" class="form-control" min="1" max="12" value="2" onchange="updateCalculation()" oninput="updateCalculation()" required>
+          </div>
+          <div class="form-group">
+            <label for="bookingDate"><i class="fa-solid fa-calendar-days"></i> Safari Date *</label>
+            <input type="date" id="bookingDate" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="specialRequests">Special Requests / Dietary Notes</label>
+          <textarea id="specialRequests" class="form-control" rows="2" placeholder="Camera gear requirements, hotel pickup details..."></textarea>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+          <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center; padding: 0.9rem;">
+            <i class="fa-solid fa-paper-plane"></i> Book & Pay GPay
+          </button>
+          <button type="button" class="btn" style="background: #25D366; color: #fff; flex: 1; justify-content: center; padding: 0.9rem;" onclick="sendWhatsAppEnquiry()">
+            <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> WhatsApp Enquiry
+          </button>
+        </div>
+      </form>
+
+      <!-- Invoice Summary & Dynamic UPI QR Code Box -->
+      <div class="invoice-box">
+        <div>
+          <h3 style="color: var(--accent-gold); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-receipt"></i> Payment & Tax Breakdown
+          </h3>
+
+          <div class="invoice-row">
+            <span>Package Rate:</span>
+            <span id="invPackageRate">₹4,500 / person</span>
+          </div>
+          <div class="invoice-row">
+            <span>Guests:</span>
+            <span id="invGuests">2 Person(s)</span>
+          </div>
+          <div class="invoice-row">
+            <span>Subtotal:</span>
+            <span id="invSubtotal" style="font-weight: 600;">₹9,000</span>
+          </div>
+          <div class="invoice-row">
+            <span>Government GST (<span id="invGstRate">18</span>%):</span>
+            <span id="invGstAmount" style="color: #6c757d;">+ ₹1,620</span>
+          </div>
+          <div class="invoice-row total">
+            <span>Total Payable Amount:</span>
+            <span id="invTotalAmount">₹10,620</span>
+          </div>
+        </div>
+
+        <!-- Custom Google Pay QR Code Display -->
+        <div class="qr-section">
+          <div style="font-size: 0.85rem; color: var(--accent-gold); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+            Scan & Pay with Any UPI App
+          </div>
+          <div class="qr-box">
+            <div id="qrcode"></div>
+          </div>
+          <div class="gpay-badge">
+            <i class="fa-brands fa-google-pay" style="font-size: 1.8rem; color: #4285F4;"></i>
+            <span>Google Pay • PhonePe • Paytm • BHIM</span>
+          </div>
+          <div style="margin-top: 0.8rem; font-size: 0.8rem; color: var(--text-muted);">
+            UPI ID: <strong id="invUpiId" style="color: var(--text-main);">sinoprince366@okhdfcbank</strong>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  <!-- Customer Reviews & Smart Feedback System Section -->
+  <section class="container" id="reviews">
+    <div class="section-title">
+      <span class="package-tag" style="font-size: 0.85rem; padding: 0.3rem 1rem; background: rgba(230,184,78,0.15); color: var(--accent-gold);">⭐ Verified Guest Experiences</span>
+      <h2 style="margin-top: 0.5rem;">Customer Reviews & Feedback</h2>
+      <p>Read genuine 4-star and 5-star reviews from our safari adventurers.</p>
+    </div>
+
+    <!-- Live Public 4 & 5 Star Reviews Grid -->
+    <div class="packages-grid" id="publicReviewsGrid" style="margin-bottom: 3.5rem;">
+      <!-- Sample 5 Star Review 1 -->
+      <div class="package-card" style="padding: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+          <h4 style="color: var(--accent-gold); font-size: 1.1rem;">Anand Varma</h4>
+          <span style="color: #FFD700; font-size: 1.1rem;">★★★★★</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.8rem;">
+          "Unbelievable off-road experience! We saw wild elephants at Anakulam check dam. The driver was super experienced and the resort room was very clean."
+        </p>
+        <span style="font-size: 0.75rem; color: rgba(255,255,255,0.4);">Verified Guest • Full Day Mankulam Safari</span>
+      </div>
+
+      <!-- Sample 5 Star Review 2 -->
+      <div class="package-card" style="padding: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+          <h4 style="color: var(--accent-gold); font-size: 1.1rem;">Sneha & Rahul</h4>
+          <span style="color: #FFD700; font-size: 1.1rem;">★★★★★</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.8rem;">
+          "Booked the 1N/2D Resort Stay & Safari Combo. Campfire under the stars was amazing, free wifi worked great and 33 Waterfall trip was breathtaking!"
+        </p>
+        <span style="font-size: 0.75rem; color: rgba(255,255,255,0.4);">Verified Guest • 1N/2D Resort Stay Combo</span>
+      </div>
+
+      <!-- Sample 5 Star Review 3 -->
+      <div class="package-card" style="padding: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+          <h4 style="color: var(--accent-gold); font-size: 1.1rem;">Kiran George</h4>
+          <span style="color: #FFD700; font-size: 1.1rem;">★★★★☆</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.8rem;">
+          "Great Munnar sightseeing tour. Covered Glass Bridge, Top Station, and secret waterfalls. Highly recommended for families!"
+        </p>
+        <span style="font-size: 0.75rem; color: rgba(255,255,255,0.4);">Verified Guest • Munnar Sightseeing</span>
+      </div>
+
+      <!-- Sample 5 Star Review 4 -->
+      <div class="package-card" style="padding: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+          <h4 style="color: var(--accent-gold); font-size: 1.1rem;">Mohammed Farhan</h4>
+          <span style="color: #FFD700; font-size: 1.1rem;">★★★★★</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.8rem;">
+          "Best jeep safari team in Mankulam! The driver took us through deep off-road forest trails, Hanging Bridge, and wild elephant spots. Will visit again!"
+        </p>
+        <span style="font-size: 0.75rem; color: rgba(255,255,255,0.4);">Verified Guest • Half Day Off-Road Safari</span>
+      </div>
+
+      <!-- Sample 5 Star Review 5 -->
+      <div class="package-card" style="padding: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+          <h4 style="color: var(--accent-gold); font-size: 1.1rem;">Pooja & Friends</h4>
+          <span style="color: #FFD700; font-size: 1.1rem;">★★★★★</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.8rem;">
+          "We were a group of 14 people (2 jeeps + villa stay). The 2N/3D package was smooth from start to finish. Campfire & home cooked dinners were top notch!"
+        </p>
+        <span style="font-size: 0.75rem; color: rgba(255,255,255,0.4);">Verified Guest • 2N/3D Dual Safari Combo</span>
+      </div>
+
+      <!-- Sample 4 Star Review 6 -->
+      <div class="package-card" style="padding: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+          <h4 style="color: var(--accent-gold); font-size: 1.1rem;">Deepak Menon</h4>
+          <span style="color: #FFD700; font-size: 1.1rem;">★★★★☆</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.8rem;">
+          "Loved the 33 Waterfall and Perumbankuth Waterfall stops. The jeep driver was very helpful with photography. Instant GPay QR payment was very convenient."
+        </p>
+        <span style="font-size: 0.75rem; color: rgba(255,255,255,0.4);">Verified Guest • Half Day Mankulam Safari</span>
+      </div>
+    </div>
+
+    <!-- Smart Feedback Form Box -->
+    <div class="booking-wrapper" style="max-width: 750px; margin: 0 auto; display: block; padding: 2.2rem;">
+      <h3 style="color: var(--accent-gold); margin-bottom: 0.5rem; text-align: center;">
+        <i class="fa-solid fa-comment-dots"></i> Leave Your Feedback & Rating
+      </h3>
+      <p style="text-align: center; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        Your feedback helps us continuously improve our safari and resort services.
+      </p>
+
+      <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="fbName">Your Name *</label>
+            <input type="text" id="fbName" class="form-control" placeholder="e.g. Ramesh Nair" required>
+          </div>
+          <div class="form-group">
+            <label for="fbPhone">Phone / WhatsApp *</label>
+            <input type="tel" id="fbPhone" class="form-control" placeholder="+91 9497178403" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="text-align: center; margin: 1.2rem 0;">
+          <label style="margin-bottom: 0.5rem;">Select Rating *</label>
+          <div id="starRatingSelector" style="display: flex; justify-content: center; gap: 12px; font-size: 2rem; cursor: pointer; color: #555;">
+            <i class="fa-solid fa-star star-btn" data-rating="1" onclick="setFeedbackRating(1)"></i>
+            <i class="fa-solid fa-star star-btn" data-rating="2" onclick="setFeedbackRating(2)"></i>
+            <i class="fa-solid fa-star star-btn" data-rating="3" onclick="setFeedbackRating(3)"></i>
+            <i class="fa-solid fa-star star-btn" data-rating="4" onclick="setFeedbackRating(4)"></i>
+            <i class="fa-solid fa-star star-btn" data-rating="5" onclick="setFeedbackRating(5)"></i>
+          </div>
+          <input type="hidden" id="fbRatingVal" value="5" required>
+        </div>
+
+        <div class="form-group">
+          <label for="fbComment">Your Review / Comments *</label>
+          <textarea id="fbComment" class="form-control" rows="3" placeholder="Share your experience..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.9rem; margin-top: 0.5rem;">
+          <i class="fa-solid fa-paper-plane"></i> Submit Feedback
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Admin Password Login Modal -->
+  <div class="modal-overlay" id="adminAuthModal">
+    <div class="crm-container" style="max-width: 420px; padding: 2.2rem; text-align: center;">
+      <div style="font-size: 3rem; margin-bottom: 0.8rem;">🔒</div>
+      <h3 style="color: var(--accent-gold); margin-bottom: 0.5rem;">Jeep Safari Mankulam Admin</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;">Enter Admin Password to access CRM Manager & Bot Automation controls.</p>
+      
+      <form onsubmit="submitAdminLogin(event)">
+        <div class="form-group">
+          <input type="password" id="adminPassInput" class="form-control" placeholder="Enter Admin Password" style="text-align: center; font-size: 1.1rem;" required>
+        </div>
+        <div style="display: flex; gap: 0.8rem; margin-top: 1rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeAuthModal()" style="flex: 1; justify-content: center;">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center;">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin CRM Dashboard View -->
+  <div class="modal-overlay" id="crmModal">
+    <div class="crm-container">
+      <!-- CRM Header -->
+      <div class="crm-header">
+        <div>
+          <h2 style="color: var(--accent-gold); font-size: 1.4rem; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-chart-line"></i> Jeep Safari Mankulam • Executive CRM & Bot Center
+          </h2>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 3px;">Live Expedition Bookings, Financial Analytics & Messaging Automations</p>
+        </div>
+        <button class="btn btn-secondary" onclick="closeCRMModal()" style="padding: 0.5rem 1rem;">
+          <i class="fa-solid fa-xmark"></i> Close CRM
+        </button>
+      </div>
+
+      <!-- CRM Navigation Tabs (ArnasDon/wacrm Architecture) -->
+      <div class="crm-nav-tabs" style="gap: 8px; padding: 0.6rem 1.5rem; overflow-x: auto;">
+        <button class="crm-tab-btn active" id="tabBtnInbox" onclick="switchCRMTab('inbox')">
+          <i class="fa-solid fa-comments"></i> Shared Chat Inbox
+        </button>
+        <button class="crm-tab-btn" id="tabBtnPipeline" onclick="switchCRMTab('pipeline')">
+          <i class="fa-solid fa-kanban"></i> Sales Pipeline
+        </button>
+        <button class="crm-tab-btn" id="tabBtnBookings" onclick="switchCRMTab('bookings')">
+          <i class="fa-solid fa-list-check"></i> Bookings & Contacts (<span id="tabBookingBadge">0</span>)
+        </button>
+        <button class="crm-tab-btn" id="tabBtnBroadcast" onclick="switchCRMTab('broadcast')">
+          <i class="fa-solid fa-bullhorn"></i> Broadcast Campaigns
+        </button>
+        <button class="crm-tab-btn" id="tabBtnAnalytics" onclick="switchCRMTab('analytics')">
+          <i class="fa-solid fa-chart-pie"></i> Revenue Analytics
+        </button>
+        <button class="crm-tab-btn" id="tabBtnSettings" onclick="switchCRMTab('settings')">
+          <i class="fa-solid fa-robot"></i> Auto-Bots & Settings
+        </button>
+      </div>
+
+      <div class="crm-body" style="padding: 1.8rem; overflow-y: auto;">
+        <!-- TAB 1: Shared WhatsApp Chat Inbox (ArnasDon/wacrm Layout) -->
+        <div id="crmTabViewInbox">
+          <div style="display: grid; grid-template-columns: 300px 1fr; gap: 1.5rem; height: 500px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden;">
+            <!-- Contacts Left Sidebar -->
+            <div style="border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column;">
+              <div style="padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.3);">
+                <input type="text" class="form-control" placeholder="🔍 Search conversations..." style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+              </div>
+              <div style="overflow-y: auto; flex: 1;" id="crmInboxContactList">
+                <div style="padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; background: rgba(230,184,78,0.1);" onclick="selectInboxChat('SAF-735988', 'Rahul Nair', '+91 9497178403')">
+                  <div style="font-weight: 700; color: var(--accent-gold); font-size: 0.9rem;">Rahul Nair</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">+91 9497178403 • Half Day Safari</div>
+                  <div style="font-size: 0.75rem; color: var(--success-green); margin-top: 4px;">"Hello! Ready for safari..."</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Chat Thread View -->
+            <div style="display: flex; flex-direction: column; height: 100%;">
+              <div style="padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <h4 style="color: var(--accent-gold); margin: 0; font-size: 1rem;" id="inboxActiveName">Rahul Nair</h4>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);" id="inboxActivePhone">+91 9497178403</span>
+                </div>
+                <span class="status-badge Confirmed" id="inboxActiveStatus">Confirmed</span>
+              </div>
+
+              <!-- Message History View -->
+              <div style="flex: 1; padding: 1.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;" id="inboxMessagesContainer">
+                <div style="align-self: flex-start; background: rgba(255,255,255,0.08); padding: 0.8rem 1rem; border-radius: 12px; max-width: 75%; font-size: 0.88rem;">
+                  Hello! I booked the Half Day Off-Road Safari for 2 guests on Sep 30. Can you send driver details?
+                  <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 4px;">10:14 AM • Customer</div>
+                </div>
+
+                <div style="align-self: flex-end; background: #128C7E; color: #fff; padding: 0.8rem 1rem; border-radius: 12px; max-width: 75%; font-size: 0.88rem;">
+                  Hello Rahul! 🌿 Your booking SAF-735988 is confirmed! Our driver details will be shared on WhatsApp 2 hours prior to departure.
+                  <div style="font-size: 0.7rem; color: rgba(255,255,255,0.7); margin-top: 4px;">10:15 AM • Auto-Bot</div>
+                </div>
+              </div>
+
+              <!-- Chat Input Form -->
+              <form onsubmit="sendInboxMessage(event)" style="padding: 1rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; gap: 10px;">
+                <input type="text" id="inboxReplyInput" class="form-control" placeholder="Type WhatsApp message..." style="flex: 1;" required>
+                <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1.2rem;">
+                  <i class="fa-solid fa-paper-plane"></i> Send
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Kanban Sales Pipeline (ArnasDon/wacrm Drag-and-Drop) -->
+        <div id="crmTabViewPipeline" style="display: none;">
+          <h3 style="color: var(--accent-gold); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-kanban"></i> Safari Sales & Lead Pipeline Board
+          </h3>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem;">
+            <!-- Column 1: New Enquiries -->
+            <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.2rem;">
+              <div style="font-weight: 700; color: var(--pending-orange); font-size: 0.9rem; text-transform: uppercase; margin-bottom: 1rem; display: flex; justify-content: space-between;">
+                <span>📥 New Enquiries</span>
+                <span style="background: rgba(253,126,20,0.2); padding: 2px 8px; border-radius: 12px; font-size: 0.75rem;">1</span>
+              </div>
+              <div class="crm-kpi-card" style="margin-bottom: 0.8rem; border-left: 3px solid var(--pending-orange);">
+                <div style="font-weight: 700; color: var(--text-main);">Arun Joseph</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">+91 97777 88888 • 8 Guests</div>
+                <div style="font-weight: 700; color: var(--accent-gold); margin-top: 6px;">₹7,316</div>
+                <button class="btn btn-outline" onclick="movePipelineStage('SAF-606615', 'Confirmed')" style="margin-top: 8px; padding: 0.2rem 0.5rem; font-size: 0.72rem; width: 100%;">
+                  Move to Confirmed 👉
+                </button>
+              </div>
+            </div>
+
+            <!-- Column 2: Confirmed Bookings -->
+            <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.2rem;">
+              <div style="font-weight: 700; color: var(--success-green); font-size: 0.9rem; text-transform: uppercase; margin-bottom: 1rem; display: flex; justify-content: space-between;">
+                <span>✅ Confirmed Permits</span>
+                <span style="background: rgba(32,201,151,0.2); padding: 2px 8px; border-radius: 12px; font-size: 0.75rem;">1</span>
+              </div>
+              <div class="crm-kpi-card" style="margin-bottom: 0.8rem; border-left: 3px solid var(--success-green);">
+                <div style="font-weight: 700; color: var(--text-main);">Rahul Nair</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">+91 9497178403 • 2 Guests</div>
+                <div style="font-weight: 700; color: var(--accent-gold); margin-top: 6px;">₹3,658</div>
+                <span class="status-badge Confirmed" style="margin-top: 8px; display: inline-block;">Permit Active</span>
+              </div>
+            </div>
+
+            <!-- Column 3: Completed Safaris -->
+            <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.2rem;">
+              <div style="font-weight: 700; color: var(--accent-gold); font-size: 0.9rem; text-transform: uppercase; margin-bottom: 1rem; display: flex; justify-content: space-between;">
+                <span>🏆 Tour Completed</span>
+                <span style="background: rgba(230,184,78,0.2); padding: 2px 8px; border-radius: 12px; font-size: 0.75rem;">Done</span>
+              </div>
+              <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 2rem;">Completed safari trips appear here.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Bookings Management View -->
+        <div id="crmTabViewBookings" style="display: none;">
+          <!-- KPI Summary Banner -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.8rem;">
+            <div class="crm-kpi-card" style="border-left: 4px solid var(--accent-gold);">
+              <div style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase;">Total Revenue</div>
+              <div style="font-size: 1.6rem; font-weight: 800; color: var(--accent-gold); margin-top: 4px;" id="crmTotalRev">₹0</div>
+            </div>
+            <div class="crm-kpi-card" style="border-left: 4px solid var(--success-green);">
+              <div style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase;">Confirmed Bookings</div>
+              <div style="font-size: 1.6rem; font-weight: 800; color: var(--success-green); margin-top: 4px;" id="crmConfirmedCount">0</div>
+            </div>
+            <div class="crm-kpi-card" style="border-left: 4px solid var(--pending-orange);">
+              <div style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase;">Pending Bookings</div>
+              <div style="font-size: 1.6rem; font-weight: 800; color: var(--pending-orange); margin-top: 4px;" id="crmPendingCount">0</div>
+            </div>
+            <div class="crm-kpi-card" style="border-left: 4px solid #fff;">
+              <div style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase;">Total Guests Serviced</div>
+              <div style="font-size: 1.6rem; font-weight: 800; color: var(--text-main); margin-top: 4px;" id="crmTotalGuests">0</div>
+            </div>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+            <h3 style="font-size: 1.1rem; color: var(--text-main);">
+              <i class="fa-solid fa-database" style="color: var(--accent-gold);"></i> Customer Records
+            </h3>
+
+            <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+              <input type="text" id="crmSearchInput" class="form-control" placeholder="🔍 Search name, phone, ID..." onkeyup="filterCRMTable()" style="width: 220px; padding: 0.5rem 0.8rem;">
+              
+              <select id="crmStatusFilter" class="form-control" onchange="filterCRMTable()" style="width: 130px; padding: 0.5rem 0.8rem;">
+                <option value="ALL">All Status</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Pending">Pending</option>
+              </select>
+
+              <button class="btn btn-outline" onclick="exportBookingsCSV()" style="padding: 0.5rem 0.8rem; font-size: 0.82rem;">
+                <i class="fa-solid fa-file-csv"></i> Export CSV
+              </button>
+              <button class="btn btn-outline" onclick="loadBookings()" style="padding: 0.5rem 0.8rem; font-size: 0.82rem;">
+                <i class="fa-solid fa-rotate"></i> Refresh
+              </button>
+            </div>
+          </div>
+
+          <!-- Table Container -->
+          <div class="crm-table-wrapper">
+            <table class="crm-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Customer Name</th>
+                  <th>Contact Details</th>
+                  <th>Instagram</th>
+                  <th>Expedition Package</th>
+                  <th>Date</th>
+                  <th>Amount (inc GST)</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="crmTableBody">
+                <tr>
+                  <td colspan="9" style="text-align: center; color: var(--text-muted); padding: 2rem;">Loading bookings...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB: Broadcast Campaigns View (ArnasDon/wacrm Architecture) -->
+        <div id="crmTabViewBroadcast" style="display: none;">
+          <div class="config-card" style="background: rgba(0,0,0,0.3); border: 1px solid var(--accent-gold); padding: 1.8rem; margin-bottom: 1.5rem;">
+            <h4 style="color: var(--accent-gold); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-paper-plane"></i> Send Mass WhatsApp Broadcast Campaign
+            </h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">
+              Send promotional offers, seasonal safari discounts, or holiday updates directly to all registered customer WhatsApp contacts at once.
+            </p>
+
+            <form onsubmit="sendWhatsAppBroadcast(event)">
+              <div class="form-group" style="margin-bottom: 1rem;">
+                <label style="font-size: 0.8rem; color: var(--text-muted);">Broadcast Recipient Target</label>
+                <select id="broadcastTarget" class="form-control" style="width: 100%;">
+                  <option value="ALL">All Recorded Customers (Past & Active Bookings)</option>
+                  <option value="Confirmed">Confirmed Safari Guests Only</option>
+                  <option value="Pending">Pending Enquiries Only</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 1rem;">
+                <label style="font-size: 0.8rem; color: var(--text-muted);">Broadcast Message Content</label>
+                <textarea id="broadcastMessage" class="form-control" rows="4" placeholder="Type your WhatsApp broadcast announcement here..." required>🌿 SPECIAL MONSOON OFF-ROAD JEEP SAFARI OFFER! 🌿
+Book your 1N/2D Jungle Resort Stay & Waterfall Safari package this week and get FREE campfire & breakfast!
+Reply to this message or book online: http://localhost:5656/</textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="padding: 0.7rem 1.5rem;">
+                <i class="fa-solid fa-paper-plane"></i> Launch Mass WhatsApp Broadcast
+              </button>
+            </form>
+          </div>
+        </div>
+          <h3 style="color: var(--accent-gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-chart-line"></i> Financial Revenue & Tax Breakdown
+          </h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+            <div class="crm-kpi-card">
+              <h4 style="color: var(--text-muted); font-size: 0.9rem;">Gross Revenue Breakdown</h4>
+              <div style="margin-top: 1rem; font-size: 1.1rem; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem;">
+                <span>Subtotal (Base Sales):</span>
+                <strong id="anSubtotal" style="color: var(--accent-gold);">₹0</strong>
+              </div>
+              <div style="margin-top: 0.8rem; font-size: 1.1rem; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem;">
+                <span>Government GST (18%):</span>
+                <strong id="anGst" style="color: var(--text-muted);">₹0</strong>
+              </div>
+              <div style="margin-top: 0.8rem; font-size: 1.3rem; display: flex; justify-content: space-between; padding-top: 0.5rem;">
+                <span>Net Total Revenue:</span>
+                <strong id="anNet" style="color: var(--success-green);">₹0</strong>
+              </div>
+            </div>
+
+            <div class="crm-kpi-card">
+              <h4 style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Payment Method Summary</h4>
+              <div style="display: flex; align-items: center; gap: 1rem; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 10px;">
+                <i class="fa-brands fa-google-pay" style="font-size: 2.5rem; color: #4285F4;"></i>
+                <div>
+                  <div style="font-weight: 700; color: var(--text-main);">Google Pay / Direct UPI</div>
+                  <div style="font-size: 0.8rem; color: var(--text-muted);">Payee: <span id="anUpiId" style="color: var(--accent-gold);">sinoprince366@okhdfcbank</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Auto-Bot & CRM Settings View -->
+        <div id="crmTabViewSettings" style="display: none;">
+          <div class="config-card" style="background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); padding: 1.8rem;">
+            <h4 style="color: var(--accent-gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-robot"></i> WhatsApp & Instagram Auto-Bot Automation Settings
+            </h4>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem;">
+              <div>
+                <label style="font-size: 0.8rem; color: var(--text-muted);">Admin Password</label>
+                <input type="text" id="cfgPassword" class="form-control" value="admin123">
+              </div>
+              <div>
+                <label style="font-size: 0.8rem; color: var(--text-muted);">Business WhatsApp No.</label>
+                <input type="text" id="cfgAdminPhone" class="form-control" value="+91 9497178403">
+              </div>
+              <div>
+                <label style="font-size: 0.8rem; color: var(--text-muted);">UPI ID for GPay QR</label>
+                <input type="text" id="cfgUpiId" class="form-control" value="sinoprince366@okhdfcbank">
+              </div>
+              <div>
+                <label style="font-size: 0.8rem; color: var(--text-muted);">GST Rate (%)</label>
+                <input type="number" id="cfgGstRate" class="form-control" value="18">
+              </div>
+            </div>
+
+            <!-- Live Baileys WhatsApp Protocol Engine Pairing Card -->
+            <div style="margin-top: 1.5rem; padding: 1.2rem; background: rgba(0,0,0,0.4); border: 1px solid var(--accent-gold); border-radius: var(--radius-md);">
+              <h5 style="color: var(--accent-gold); font-size: 0.95rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem; color: #25D366;"></i> Live WhatsApp Open-Source Protocol Engine (Baileys)
+              </h5>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Pair your WhatsApp phone number (+91 9497178403) by scanning the QR code below using <strong>WhatsApp -> Linked Devices -> Link a Device</strong>.
+              </p>
+
+              <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+                <div style="background: #fff; padding: 10px; border-radius: 10px; text-align: center; min-width: 150px; min-height: 150px; display: flex; align-items: center; justify-content: center;" id="waEngineQRBox">
+                  <span style="color: #333; font-size: 0.8rem;">Loading QR Code...</span>
+                </div>
+                <div>
+                  <div style="font-size: 0.85rem; margin-bottom: 6px;">
+                    Connection Status: <strong id="waEngineStatus" style="color: var(--pending-orange);">Checking Status...</strong>
+                  </div>
+                  <button type="button" class="btn btn-outline" onclick="checkWAEngineStatus()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+                    <i class="fa-solid fa-rotate"></i> Refresh Connection QR
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Option 2: No-Code Instagram DM Automation Setup (ManyChat / ReplyKaro) -->
+            <div style="margin-top: 1.5rem; padding: 1.2rem; background: rgba(0,0,0,0.4); border: 1px solid #E1306C; border-radius: var(--radius-md);">
+              <h5 style="color: #E1306C; font-size: 0.95rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-brands fa-instagram" style="font-size: 1.2rem;"></i> Option 2: Instagram DM No-Code Bot Setup (ManyChat / ReplyKaro)
+              </h5>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Connect your <strong>@jeepsafarimankulam</strong> Instagram account in 3 easy steps for free automated DM package replies:
+              </p>
+
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; font-size: 0.82rem;">
+                <div style="background: rgba(255,255,255,0.04); padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+                  <strong style="color: #E1306C;">Step 1: Switch IG to Professional</strong><br>
+                  Open IG App ➔ Settings ➔ Account Type ➔ Switch to <b>Business Account</b>.
+                </div>
+                <div style="background: rgba(255,255,255,0.04); padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+                  <strong style="color: #E1306C;">Step 2: Sign up on ManyChat</strong><br>
+                  Visit <a href="https://manychat.com" target="_blank" style="color: var(--accent-gold);">manychat.com</a> (Free) ➔ Click <b>Get Started Free</b> ➔ Login with Instagram.
+                </div>
+                <div style="background: rgba(255,255,255,0.04); padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+                  <strong style="color: #E1306C;">Step 3: Paste Menu Keywords</strong><br>
+                  Set Trigger: <b>User sends DM containing "Hi" or "Safari"</b> ➔ Action: <b>Reply with Menu 1-5</b>.
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; gap: 2.5rem; flex-wrap: wrap;">
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--success-green); cursor: pointer;">
+                <input type="checkbox" id="cfgWAPBot" checked>
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> Auto WhatsApp Bot Responder Active
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: #E1306C; cursor: pointer;">
+                <input type="checkbox" id="cfgInstaBot" checked>
+                <i class="fa-brands fa-instagram" style="font-size: 1.2rem;"></i> Auto Instagram @jeepsafarimankulam DM Bot Active
+              </label>
+            </div>
+
+            <button class="btn btn-primary" onclick="saveSettings()" style="margin-top: 1.5rem; padding: 0.8rem 1.8rem;">
+              <i class="fa-solid fa-floppy-disk"></i> Save System & Bot Settings
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Quick Enquiry Button -->
+  <a href="https://wa.me/919497178403?text=Hi%20Jeep%20Safari%20Mankulam!%20I%20want%20to%20enquire%20about%20your%20safari%20and%20stay%20packages." target="_blank" style="position: fixed; bottom: 25px; right: 25px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 10px 25px rgba(37,211,102,0.5); z-index: 1000; text-decoration: none; transition: transform 0.25s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <footer style="text-align: center; padding: 2rem; border-top: 1px solid rgba(255,255,255,0.08); color: var(--text-muted); font-size: 0.85rem;">
+    <p>&copy; 2026 Jeep Safari Mankulam. All rights reserved. Registered Off-Road Expedition Operator.</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="javascript:void(0)" onclick="openCRMModal()" style="color: rgba(255,255,255,0.3); text-decoration: none; font-size: 0.75rem;">
+        <i class="fa-solid fa-lock"></i> Admin Panel (Or press Ctrl+Shift+A)
+      </a>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
