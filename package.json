@@ -5,7 +5,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "build": "echo static",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "@whiskeysockets/baileys": "^7.0.0-rc14",
