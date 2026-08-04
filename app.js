@@ -703,11 +703,6 @@ async function saveSettings() {
   }
 }
 
-// Dynamic backend API URL (Uses local/deployed Node server or fallback)
-const BACKEND_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
-  ? '' 
-  : (localStorage.getItem('backend_api_url') || window.BACKEND_API_URL || '');
-
 // Check WhatsApp Engine Connection Status & Render Pairing QR Code
 async function checkWAEngineStatus() {
   const statusEl = document.getElementById('waEngineStatus');
