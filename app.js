@@ -245,9 +245,9 @@ function loadLocalStorageBookings() {
   renderCRMTable(allBookingsCache);
 }
 
-// Switch CRM Navigation Tabs (Inbox, Pipeline, Bookings, Broadcast, Analytics, Settings)
+// Switch CRM Navigation Tabs (Leads, Inbox, Pipeline, Bookings, Broadcast, Analytics, Settings)
 function switchCRMTab(tabName) {
-  const views = ['Inbox', 'Pipeline', 'Bookings', 'Broadcast', 'Analytics', 'Settings'];
+  const views = ['Leads', 'Inbox', 'Pipeline', 'Bookings', 'Broadcast', 'Analytics', 'Settings'];
   views.forEach(v => {
     const viewDiv = document.getElementById(`crmTabView${v}`);
     const tabBtn = document.getElementById(`tabBtn${v}`);
@@ -261,6 +261,92 @@ function switchCRMTab(tabName) {
       }
     }
   });
+
+  if (tabName === 'leads') {
+    renderLeadTable();
+  }
+}
+
+// Lead Management Store & Functions
+function getLeadsData() {
+  return JSON.parse(localStorage.getItem('mankulam_leads') || '[]');
+}
+
+function saveLeadsData(leads) {
+  localStorage.setItem('mankulam_leads', JSON.stringify(leads));
+  renderLeadTable();
+}
+
+function openAddLeadModal() {
+  document.getElementById('addLeadModal').classList.add('active');
+}
+
+function closeAddLeadModal() {
+  document.getElementById('addLeadModal').classList.remove('active');
+}
+
+function saveNewLead(e) {
+  e.preventDefault();
+  const leads = getLeadsData();
+  const newLead = {
+    id: 'LEAD-' + Math.floor(100000 + Math.random() * 900000),
+    name: document.getElementById('leadName').value,
+    phone: document.getElementById('leadPhone').value,
+    package: document.getElementById('leadPackage').value,
+    guests: document.getElementById('leadGuests').value || '1',
+    sim: document.getElementById('leadSim').value,
+    budget: document.getElementById('leadBudget').value || 'N/A',
+    status: document.getElementById('leadStatus').value,
+    createdAt: new Date().toLocaleDateString()
+  };
+
+  leads.unshift(newLead);
+  saveLeadsData(leads);
+  closeAddLeadModal();
+
+  // Reset form
+  document.getElementById('leadName').value = '';
+  document.getElementById('leadPhone').value = '';
+  document.getElementById('leadBudget').value = '';
+}
+
+function renderLeadTable() {
+  const tbody = document.getElementById('crmLeadTableBody');
+  const badge = document.getElementById('tabLeadBadge');
+  const leads = getLeadsData();
+
+  if (badge) badge.innerText = leads.length;
+
+  if (leads.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">No leads created yet. Click "Add New Lead" or collect via WhatsApp Bot!</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = leads.map(l => `
+    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.85rem;">
+      <td style="padding: 0.8rem 1rem; color: var(--accent-gold); font-weight: 700;">${l.id}</td>
+      <td style="padding: 0.8rem 1rem; font-weight: 600; color: var(--text-main);">${l.name}</td>
+      <td style="padding: 0.8rem 1rem; color: var(--text-muted);">${l.phone}</td>
+      <td style="padding: 0.8rem 1rem;">${l.package}</td>
+      <td style="padding: 0.8rem 1rem;">👥 ${l.guests}</td>
+      <td style="padding: 0.8rem 1rem;"><span style="background: rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">📶 ${l.sim}</span></td>
+      <td style="padding: 0.8rem 1rem; color: var(--success-green); font-weight: 700;">${l.budget}</td>
+      <td style="padding: 0.8rem 1rem;">
+        <span class="status-badge ${l.status.replace(/\s+/g, '')}">${l.status}</span>
+      </td>
+      <td style="padding: 0.8rem 1rem;">
+        <button class="btn btn-outline" style="padding: 0.2rem 0.5rem; font-size: 0.7rem; color: #ff6b6b; border-color: #ff6b6b;" onclick="deleteLead('${l.id}')">
+          <i class="fa-solid fa-trash"></i> Delete
+        </button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function deleteLead(id) {
+  if (!confirm('Are you sure you want to delete this lead?')) return;
+  const leads = getLeadsData().filter(l => l.id !== id);
+  saveLeadsData(leads);
 }
 
 // Select Active Chat in Shared WhatsApp Inbox

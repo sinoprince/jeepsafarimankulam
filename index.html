@@ -555,6 +555,9 @@
         <button class="crm-tab-btn active" id="tabBtnInbox" onclick="switchCRMTab('inbox')">
           <i class="fa-solid fa-comments"></i> Shared Chat Inbox
         </button>
+        <button class="crm-tab-btn" id="tabBtnLeads" onclick="switchCRMTab('leads')">
+          <i class="fa-solid fa-user-plus"></i> Lead Management (<span id="tabLeadBadge">0</span>)
+        </button>
         <button class="crm-tab-btn" id="tabBtnPipeline" onclick="switchCRMTab('pipeline')">
           <i class="fa-solid fa-kanban"></i> Sales Pipeline
         </button>
@@ -573,6 +576,42 @@
       </div>
 
       <div class="crm-body" style="padding: 1.8rem; overflow-y: auto;">
+        <!-- TAB 0: Lead Management Center -->
+        <div id="crmTabViewLeads" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h3 style="color: var(--accent-gold); margin: 0; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-address-book"></i> Safari Lead Management & CRM Contacts
+              </h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">Track customer leads, group sizes, SIM networks, budget ranges, and conversion status.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openAddLeadModal()" style="padding: 0.5rem 1.2rem;">
+              <i class="fa-solid fa-plus"></i> Add New Lead
+            </button>
+          </div>
+
+          <!-- Lead Management Table -->
+          <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden;">
+            <table class="crm-table" style="width: 100%; border-collapse: collapse;">
+              <thead>
+                <tr style="background: rgba(0,0,0,0.4); text-align: left; font-size: 0.8rem; color: var(--text-muted);">
+                  <th style="padding: 0.8rem 1rem;">Lead ID</th>
+                  <th style="padding: 0.8rem 1rem;">Customer Name</th>
+                  <th style="padding: 0.8rem 1rem;">Phone / WhatsApp</th>
+                  <th style="padding: 0.8rem 1rem;">Package Preference</th>
+                  <th style="padding: 0.8rem 1rem;">Guests</th>
+                  <th style="padding: 0.8rem 1rem;">SIM Network</th>
+                  <th style="padding: 0.8rem 1rem;">Est. Budget</th>
+                  <th style="padding: 0.8rem 1rem;">Lead Status</th>
+                  <th style="padding: 0.8rem 1rem;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="crmLeadTableBody">
+                <tr><td colspan="9" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">No leads created yet. Click "Add New Lead" or collect via WhatsApp Bot!</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
         <!-- TAB 1: Shared WhatsApp Chat Inbox (ArnasDon/wacrm Layout) -->
         <div id="crmTabViewInbox">
           <div style="display: grid; grid-template-columns: 300px 1fr; gap: 1.5rem; height: 500px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden;">
@@ -905,6 +944,72 @@ Reply to this message or book online: http://localhost:5656/</textarea>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Add New Lead Modal -->
+  <div class="modal-overlay" id="addLeadModal">
+    <div class="modal-content" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 style="color: var(--accent-gold); font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-user-plus"></i> Add New Safari Lead
+        </h3>
+        <button class="modal-close" onclick="closeAddLeadModal()">&times;</button>
+      </div>
+
+      <form onsubmit="saveNewLead(event)" style="padding-top: 1rem;">
+        <div class="form-group">
+          <label style="font-size: 0.8rem; color: var(--text-muted);">Customer Name *</label>
+          <input type="text" id="leadName" class="form-control" required placeholder="e.g. Anand Varma">
+        </div>
+        <div class="form-group">
+          <label style="font-size: 0.8rem; color: var(--text-muted);">Phone / WhatsApp No. *</label>
+          <input type="text" id="leadPhone" class="form-control" required placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label style="font-size: 0.8rem; color: var(--text-muted);">Package Preference</label>
+          <select id="leadPackage" class="form-control">
+            <option value="Half Day Mankulam Off-Road Safari (₹3,100)">Half Day Off-Road Safari (₹3,100)</option>
+            <option value="Full Day Mankulam Off-Road Expedition (₹6,000)">Full Day Off-Road Expedition (₹6,000)</option>
+            <option value="Munnar Sightseeing & Hidden Places (₹6,000)">Munnar Sightseeing Tour (₹6,000)</option>
+            <option value="1N/2D Jungle Resort Stay & Safari (₹13,500)">1N/2D Jungle Resort Stay (₹13,500)</option>
+            <option value="2N/3D Premium Residency & Dual Safari (₹30,000)">2N/3D Premium Residency (₹30,000)</option>
+          </select>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label style="font-size: 0.8rem; color: var(--text-muted);">Group Size (Guests)</label>
+            <input type="number" id="leadGuests" class="form-control" value="4" min="1">
+          </div>
+          <div class="form-group">
+            <label style="font-size: 0.8rem; color: var(--text-muted);">SIM Network</label>
+            <select id="leadSim" class="form-control">
+              <option value="Jio">Jio</option>
+              <option value="Airtel">Airtel</option>
+              <option value="BSNL">BSNL</option>
+              <option value="Vi">Vi (Vodafone Idea)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label style="font-size: 0.8rem; color: var(--text-muted);">Estimated Budget</label>
+            <input type="text" id="leadBudget" class="form-control" placeholder="e.g. ₹10,000">
+          </div>
+          <div class="form-group">
+            <label style="font-size: 0.8rem; color: var(--text-muted);">Lead Status</label>
+            <select id="leadStatus" class="form-control">
+              <option value="New Enquiry">New Enquiry</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem; padding: 0.8rem;">
+          <i class="fa-solid fa-floppy-disk"></i> Save Lead to CRM
+        </button>
+      </form>
     </div>
   </div>
 
