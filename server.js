@@ -625,6 +625,36 @@ app.patch('/api/bookings/:id/status', (req, res) => {
   res.json({ success: true, booking });
 });
 
+// Meta Official WhatsApp Cloud API Webhook Verification
+app.get('/api/webhook', (req, res) => {
+  const mode = req.query['hub.mode'];
+  const token = req.query['hub.verify_token'];
+  const challenge = req.query['hub.challenge'];
+
+  if (mode && token === 'mankulam_jeep_safari_token') {
+    res.status(200).send(challenge);
+  } else {
+    res.sendStatus(403);
+  }
+});
+
+// Meta Official WhatsApp Cloud API Webhook Receiver
+app.post('/api/webhook', async (req, res) => {
+  try {
+    const body = req.body;
+    if (body.object && body.entry && body.entry[0].changes && body.entry[0].changes[0].value.messages) {
+      const msg = body.entry[0].changes[0].value.messages[0];
+      const fromPhone = msg.from;
+      const msgText = (msg.text?.body || '').trim().toLowerCase();
+
+      console.log(`📩 Meta Cloud API Message from ${fromPhone}: "${msgText}"`);
+    }
+    res.sendStatus(200);
+  } catch (e) {
+    res.sendStatus(200);
+  }
+});
+
 // DELETE Booking
 app.delete('/api/bookings/:id', (req, res) => {
   const { id } = req.params;
