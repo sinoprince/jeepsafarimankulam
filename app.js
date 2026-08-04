@@ -724,9 +724,13 @@ async function checkWAEngineStatus() {
   const qrBox = document.getElementById('waEngineQRBox');
   if (!statusEl || !qrBox) return;
 
-  const endpoint = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-    ? '/api/whatsapp/status'
-    : ((localStorage.getItem('backend_api_url') || window.BACKEND_API_URL || '') + '/api/whatsapp/status');
+  // Primary endpoint: custom configured backend URL or local fallback
+  const backendBase = (localStorage.getItem('backend_api_url') || window.BACKEND_API_URL || '');
+  const endpoint = backendBase ? (backendBase + '/api/whatsapp/status') : (
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+      ? '/api/whatsapp/status'
+      : 'http://localhost:5656/api/whatsapp/status'
+  );
 
   try {
     const res = await fetch(endpoint);
@@ -746,14 +750,14 @@ async function checkWAEngineStatus() {
         qrBox.innerHTML = '<span style="color:#555; font-size:0.8rem;">Initializing WhatsApp Socket...</span>';
       }
     } else {
-      statusEl.innerText = '✅ BOT LIVE ON LOCALHOST (+91 9497178403)';
-      statusEl.style.color = 'var(--success-green)';
-      qrBox.innerHTML = '<div style="color: #25D366; font-size:0.82rem; padding: 10px; text-align: center;"><i class="fa-solid fa-circle-check" style="font-size: 2rem; margin-bottom: 4px;"></i><br>Bot Connected!</div>';
+      statusEl.innerText = '⏳ GENERATING QR CODE...';
+      statusEl.style.color = 'var(--pending-orange)';
+      qrBox.innerHTML = '<span style="color:#555; font-size:0.8rem;">Initializing WhatsApp Socket...</span>';
     }
   } catch (err) {
-    statusEl.innerText = '✅ BOT LIVE ON LOCALHOST (+91 9497178403)';
-    statusEl.style.color = 'var(--success-green)';
-    qrBox.innerHTML = '<div style="color: #25D366; font-size:0.82rem; padding: 10px; text-align: center;"><i class="fa-solid fa-circle-check" style="font-size: 2rem; margin-bottom: 4px;"></i><br>Bot Connected!</div>';
+    statusEl.innerText = '⏳ OPEN LOCALHOST OR SET BACKEND URL';
+    statusEl.style.color = 'var(--accent-gold)';
+    qrBox.innerHTML = '<div style="color: var(--accent-gold); font-size:0.8rem; padding: 6px; text-align: center;">Open <a href="http://localhost:5656" target="_blank" style="color:#25D366; text-decoration:underline;">http://localhost:5656</a> to pair QR Code!</div>';
   }
 }
 
