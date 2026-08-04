@@ -132,7 +132,7 @@ export async function onRequest(context) {
               }
             };
 
-            const metaRes = await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
+            const metaRes = await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
               method: 'POST',
               headers: {
                 'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
@@ -152,7 +152,7 @@ export async function onRequest(context) {
                 `6️⃣ 👤 *Talk to Human Manager / Custom Enquiry*\n\n` +
                 `💬 *Reply 1, 2, 3, 4, 5, or 6 to proceed!*`;
 
-              await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
+              await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
                 method: 'POST',
                 headers: {
                   'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
@@ -167,7 +167,7 @@ export async function onRequest(context) {
               });
             }
           } else {
-            await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
+            await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
               method: 'POST',
               headers: {
                 'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
