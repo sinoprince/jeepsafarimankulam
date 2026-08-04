@@ -115,17 +115,17 @@ export async function onRequest(context) {
                     {
                       title: 'Off-Road Safaris',
                       rows: [
-                        { id: 'opt_1', title: 'Half Day Off-Road Safari', description: '₹3,100 / Jeep - 4 Hours Forest Trail' },
+                        { id: 'opt_1', title: 'Half Day Safari', description: '₹3,100 / Jeep - 4 Hours Forest Trail' },
                         { id: 'opt_2', title: 'Full Day Expedition', description: '₹6,000 / Jeep - Full Day Waterfalls' },
-                        { id: 'opt_3', title: 'Munnar Sightseeing Tour', description: '₹6,000 / Jeep - Tea Gardens & Lakes' }
+                        { id: 'opt_3', title: 'Munnar Tour', description: '₹6,000 / Jeep - Tea Gardens & Lakes' }
                       ]
                     },
                     {
-                      title: 'Stays & Custom Enquiries',
+                      title: 'Stays & Custom',
                       rows: [
-                        { id: 'opt_4', title: '1N/2D Jungle Resort Stay', description: '₹13,500 - Stay & Safari Included' },
-                        { id: 'opt_5', title: '2N/3D Premium Residency', description: '₹30,000 - Luxury Stay & Dual Safari' },
-                        { id: 'opt_6', title: '👤 Talk to Human Manager', description: 'Direct Custom Enquiry' }
+                        { id: 'opt_4', title: '1N/2D Resort Stay', description: '₹13,500 - Stay & Safari Included' },
+                        { id: 'opt_5', title: '2N/3D Premium Stay', description: '₹30,000 - Luxury Stay & Dual Safari' },
+                        { id: 'opt_6', title: 'Talk to Manager', description: 'Direct Custom Enquiry' }
                       ]
                     }
                   ]
