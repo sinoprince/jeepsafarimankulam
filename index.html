@@ -797,12 +797,14 @@ Reply to this message or book online: http://localhost:5656/</textarea>
 
   <!-- Add New Lead Modal -->
   <div class="modal-overlay" id="addLeadModal">
-    <div class="modal-content" style="max-width: 500px;">
-      <div class="modal-header">
-        <h3 style="color: var(--accent-gold); font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+    <div class="modal-content" style="max-width: 500px; background: #14231a; border: 1px solid var(--accent-gold); padding: 1.8rem; border-radius: 14px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; margin-bottom: 1rem;">
+        <h3 style="color: var(--accent-gold); font-size: 1.2rem; margin: 0; display: flex; align-items: center; gap: 8px;">
           <i class="fa-solid fa-user-plus"></i> Add New Safari Lead
         </h3>
-        <button class="modal-close" onclick="closeAddLeadModal()">&times;</button>
+        <button type="button" class="btn btn-secondary" onclick="closeAddLeadModal()" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">
+          <i class="fa-solid fa-xmark"></i> Close
+        </button>
       </div>
 
       <form onsubmit="saveNewLead(event)" style="padding-top: 1rem;">
