@@ -63,25 +63,25 @@ export async function onRequest(context) {
             replyText = `✅ *Selected Package:* ${session.packageChoice}\n\n` +
               `📝 *Step 1 of 4:* How many members/guests are traveling in your group?\n` +
               `*(Reply with total count, e.g. 4, 7, 10)*`;
-          } else if (session.step === 'AWAITING_GUESTS') {
+          } else if (session.step === 'AWAITING_GUESTS' && text) {
             session.guests = text;
             session.step = 'AWAITING_ARRIVAL';
             replyText = `👥 *Group Members:* ${session.guests}\n\n` +
               `⏱️ *Step 2 of 4:* What is your expected arrival date & time at Mankulam / Munnar?\n` +
               `*(e.g. Tomorrow 10 AM, 15th Sept Morning)*`;
-          } else if (session.step === 'AWAITING_ARRIVAL') {
+          } else if (session.step === 'AWAITING_ARRIVAL' && text) {
             session.arrivalTime = text;
             session.step = 'AWAITING_SIM';
             replyText = `📍 *Expected Arrival:* ${session.arrivalTime}\n\n` +
               `📱 *Step 3 of 4:* Which mobile SIM card network are you using?\n` +
               `*(Coverage varies in forest trails: Jio / Airtel / BSNL / Vi)*`;
-          } else if (session.step === 'AWAITING_SIM') {
+          } else if (session.step === 'AWAITING_SIM' && text) {
             session.simProvider = text;
             session.step = 'AWAITING_BUDGET';
             replyText = `📶 *Mobile Network:* ${session.simProvider}\n\n` +
               `💰 *Step 4 of 4:* What is your estimated total budget for this safari trip?\n` +
               `*(e.g. ₹5,000, ₹10,000, Flexible)*`;
-          } else if (session.step === 'AWAITING_BUDGET') {
+          } else if (session.step === 'AWAITING_BUDGET' && text) {
             session.budget = text;
             session.step = 'COMPLETED';
 
@@ -94,6 +94,7 @@ export async function onRequest(context) {
               `• *Budget:* ${session.budget}\n\n` +
               `🌲 Our Expedition Manager will contact you shortly to lock your Jeep permit slot!`;
           } else {
+            session.step = 'IDLE';
             sendInteractiveList = true;
           }
 
