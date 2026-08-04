@@ -1,7 +1,12 @@
+// Dynamic backend API URL (Uses local/deployed Node server or fallback)
+const BACKEND_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+  ? '' 
+  : (localStorage.getItem('backend_api_url') || window.BACKEND_API_URL || null);
+
 let qrCodeObj = null;
 let currentConfig = {
-  businessName: 'Royal Savannah Safaris',
-  upiId: 'safaris@upi',
+  businessName: 'Jeep Safari Mankulam',
+  upiId: 'sinoprince366@okhdfcbank',
   gstRate: 18
 };
 
@@ -28,6 +33,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Fetch system configuration from backend
 async function fetchConfig() {
+  if (BACKEND_URL === null) {
+    useDefaultConfig();
+    return;
+  }
   try {
     const res = await fetch(`${BACKEND_URL}/api/config`);
     if (res.ok) {
@@ -40,14 +49,6 @@ async function fetchConfig() {
       if (document.getElementById('cfgAdminPhone')) document.getElementById('cfgAdminPhone').value = currentConfig.adminPhone || '+91 9497178403';
       if (document.getElementById('cfgWAPBot')) document.getElementById('cfgWAPBot').checked = currentConfig.whatsappBotEnabled !== false;
       if (document.getElementById('cfgInstaBot')) document.getElementById('cfgInstaBot').checked = currentConfig.instagramBotEnabled !== false;
-      
-      if (document.getElementById('cfgTwilioSid')) {
-        document.getElementById('cfgTwilioSid').value = currentConfig.twilioAccountSid || '';
-        document.getElementById('cfgTwilioToken').value = currentConfig.twilioAuthToken || '';
-        document.getElementById('cfgMetaPageId').value = currentConfig.metaInstagramPageId || '';
-        document.getElementById('cfgMetaToken').value = currentConfig.metaInstagramAccessToken || '';
-      }
-
       updateCalculation();
     } else {
       useDefaultConfig();
@@ -219,6 +220,10 @@ let allBookingsCache = [];
 // Fetch and display CRM Bookings Table & Financial KPI Metrics
 async function loadBookings() {
   const tbody = document.getElementById('crmTableBody');
+  if (BACKEND_URL === null) {
+    loadLocalStorageBookings();
+    return;
+  }
   try {
     const res = await fetch(`${BACKEND_URL}/api/bookings`);
     if (res.ok) {
