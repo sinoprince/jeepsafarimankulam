@@ -833,6 +833,10 @@ Reply to this message or book online: http://localhost:5656/</textarea>
                 <label style="font-size: 0.8rem; color: var(--text-muted);">GST Rate (%)</label>
                 <input type="number" id="cfgGstRate" class="form-control" value="18">
               </div>
+              <div style="grid-column: span 2;">
+                <label style="font-size: 0.8rem; color: var(--accent-gold);">Bot Node.js Server Backend URL (For Cloudflare)</label>
+                <input type="text" id="cfgBackendUrl" class="form-control" placeholder="e.g. https://jeepsafari-bot.koyeb.app" onchange="window.BACKEND_API_URL=this.value; localStorage.setItem('backend_api_url', this.value);">
+              </div>
             </div>
 
             <!-- Live Baileys WhatsApp Protocol Engine Pairing Card -->
