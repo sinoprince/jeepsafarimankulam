@@ -212,6 +212,25 @@ async function connectToWhatsApp() {
                 session.budget = text;
                 session.step = 'COMPLETED';
 
+                // Save collected client lead automatically into bookings database
+                const cleanPhone = senderPhone.replace('@s.whatsapp.net', '').replace('@lid', '');
+                const newBooking = {
+                  id: 'SAF-' + Math.floor(100000 + Math.random() * 900000),
+                  name: `WhatsApp Lead (${cleanPhone})`,
+                  phone: cleanPhone,
+                  package: session.packageChoice,
+                  date: session.arrivalTime || new Date().toISOString().split('T')[0],
+                  amount: 3658,
+                  guests: session.guests || '1',
+                  simProvider: session.simProvider || 'N/A',
+                  budget: session.budget || 'N/A',
+                  status: 'Pending',
+                  createdAt: new Date().toISOString()
+                };
+                bookings.unshift(newBooking);
+                saveBookings(bookings);
+                console.log(`💾 Saved new WhatsApp client lead ${newBooking.id} to database!`);
+
                 // Schedule 7-Day Followup (7 * 24 * 60 * 60 * 1000 ms)
                 const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
                 followupQueue.push({
@@ -232,7 +251,7 @@ async function connectToWhatsApp() {
                   `═════════════════════════\n\n` +
                   ` Our Executive Safari Manager has received your details and will assign your off-road Jeep & driver shortly.\n\n` +
                   `💳 *GPay / UPI Payment:* sinoprince366@okhdfcbank\n` +
-                  `🌐 *Book Instantly Online:* http://localhost:5656/\n\n` +
+                  `🌐 *Book Instantly Online:* https://mankulam.online\n\n` +
                   `📲 *Reply 0 anytime to restart menu.*`;
 
                 // Reset session for future interactions
