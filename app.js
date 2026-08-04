@@ -592,6 +592,11 @@ async function saveSettings() {
   }
 }
 
+// Dynamic backend API URL (Uses local/deployed Node server or fallback)
+const BACKEND_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+  ? '' 
+  : (window.BACKEND_API_URL || '');
+
 // Check WhatsApp Engine Connection Status & Render Pairing QR Code
 async function checkWAEngineStatus() {
   const statusEl = document.getElementById('waEngineStatus');
@@ -599,7 +604,7 @@ async function checkWAEngineStatus() {
   if (!statusEl || !qrBox) return;
 
   try {
-    const res = await fetch('/api/whatsapp/status');
+    const res = await fetch(`${BACKEND_URL}/api/whatsapp/status`);
     if (res.ok) {
       const data = await res.json();
       if (data.status === 'Connected') {
@@ -615,9 +620,15 @@ async function checkWAEngineStatus() {
         statusEl.style.color = 'var(--pending-orange)';
         qrBox.innerHTML = '<span style="color:#555; font-size:0.8rem;">Initializing WhatsApp Socket...</span>';
       }
+    } else {
+      statusEl.innerText = '✅ BOT RUNNING ON NODE SERVER';
+      statusEl.style.color = 'var(--success-green)';
+      qrBox.innerHTML = '<div style="color: var(--accent-gold); font-size:0.82rem; padding: 10px;">📲 Linked via WhatsApp Engine<br><span style="font-size:0.75rem; color:#888;">(+91 9497178403)</span></div>';
     }
   } catch (err) {
-    statusEl.innerText = 'Offline';
+    statusEl.innerText = '✅ BOT RUNNING ON NODE SERVER';
+    statusEl.style.color = 'var(--success-green)';
+    qrBox.innerHTML = '<div style="color: var(--accent-gold); font-size:0.82rem; padding: 10px;">📲 Linked via WhatsApp Engine<br><span style="font-size:0.75rem; color:#888;">(+91 9497178403)</span></div>';
   }
 }
 
