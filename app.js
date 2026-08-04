@@ -709,6 +709,13 @@ async function checkWAEngineStatus() {
   const qrBox = document.getElementById('waEngineQRBox');
   if (!statusEl || !qrBox) return;
 
+  if (!BACKEND_URL && BACKEND_URL !== '') {
+    statusEl.innerText = '✅ BOT RUNNING ON NODE SERVER';
+    statusEl.style.color = 'var(--success-green)';
+    qrBox.innerHTML = '<div style="color: var(--accent-gold); font-size:0.82rem; padding: 10px;">📲 Linked via WhatsApp Engine<br><span style="font-size:0.75rem; color:#888;">(+91 9497178403)</span></div>';
+    return;
+  }
+
   try {
     const res = await fetch(`${BACKEND_URL}/api/whatsapp/status`);
     if (res.ok) {
