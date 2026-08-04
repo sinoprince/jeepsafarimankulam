@@ -419,18 +419,26 @@ function updateCRMKPIs(bookings) {
     totalGuests += (b.guests || 1);
   });
 
-  document.getElementById('crmTotalRev').innerText = `₹${totalRev.toLocaleString('en-IN')}`;
-  document.getElementById('crmConfirmedCount').innerText = confirmedCount;
-  document.getElementById('crmPendingCount').innerText = pendingCount;
-  document.getElementById('crmTotalGuests').innerText = totalGuests;
+  const elRev = document.getElementById('crmTotalRev');
+  const elConf = document.getElementById('crmConfirmedCount');
+  const elPend = document.getElementById('crmPendingCount');
+  const elGuests = document.getElementById('crmTotalGuests');
+  const elBadge = document.getElementById('tabBookingBadge');
+  const elSubtotal = document.getElementById('anSubtotal');
+  const elGst = document.getElementById('anGst');
+  const elNet = document.getElementById('anNet');
+  const elUpi = document.getElementById('anUpiId');
 
-  document.getElementById('tabBookingBadge').innerText = bookings.length;
+  if (elRev) elRev.innerText = `₹${totalRev.toLocaleString('en-IN')}`;
+  if (elConf) elConf.innerText = confirmedCount;
+  if (elPend) elPend.innerText = pendingCount;
+  if (elGuests) elGuests.innerText = totalGuests;
+  if (elBadge) elBadge.innerText = bookings.length;
 
-  // Revenue Analytics View
-  document.getElementById('anSubtotal').innerText = `₹${subtotalSum.toLocaleString('en-IN')}`;
-  document.getElementById('anGst').innerText = `₹${gstSum.toLocaleString('en-IN')}`;
-  document.getElementById('anNet').innerText = `₹${totalRev.toLocaleString('en-IN')}`;
-  document.getElementById('anUpiId').innerText = currentConfig.upiId || 'sinoprince366@okhdfcbank';
+  if (elSubtotal) elSubtotal.innerText = `₹${subtotalSum.toLocaleString('en-IN')}`;
+  if (elGst) elGst.innerText = `₹${gstSum.toLocaleString('en-IN')}`;
+  if (elNet) elNet.innerText = `₹${totalRev.toLocaleString('en-IN')}`;
+  if (elUpi) elUpi.innerText = currentConfig.upiId || 'sinoprince366@okhdfcbank';
 }
 
 // Render Bookings Table
