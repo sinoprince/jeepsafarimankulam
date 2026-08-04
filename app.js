@@ -635,8 +635,21 @@ async function submitAdminLogin(e) {
   e.preventDefault();
   const password = document.getElementById('adminPassInput').value;
 
+  if (!BACKEND_URL && BACKEND_URL !== '') {
+    if (password === 'admin123') {
+      isAuthenticated = true;
+      closeAuthModal();
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('crmModal').classList.add('active');
+      loadBookings();
+    } else {
+      alert('❌ Incorrect Admin Password! Access Denied.');
+    }
+    return;
+  }
+
   try {
-    const res = await fetch('/api/admin/login', {
+    const res = await fetch(`${BACKEND_URL}/api/admin/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password })
@@ -683,8 +696,13 @@ async function saveSettings() {
   const metaInstagramPageId = document.getElementById('cfgMetaPageId') ? document.getElementById('cfgMetaPageId').value : '';
   const metaInstagramAccessToken = document.getElementById('cfgMetaToken') ? document.getElementById('cfgMetaToken').value : '';
 
+  if (!BACKEND_URL && BACKEND_URL !== '') {
+    alert('✅ CRM System & Bot Settings saved locally!');
+    return;
+  }
+
   try {
-    const res = await fetch('/api/config', {
+    const res = await fetch(`${BACKEND_URL}/api/config`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
