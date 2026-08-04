@@ -550,169 +550,18 @@
         </button>
       </div>
 
-      <!-- CRM Navigation Tabs (ArnasDon/wacrm Architecture) -->
-      <div class="crm-nav-tabs" style="gap: 8px; padding: 0.6rem 1.5rem; overflow-x: auto;">
-        <button class="crm-tab-btn active" id="tabBtnInbox" onclick="switchCRMTab('inbox')">
-          <i class="fa-solid fa-comments"></i> Shared Chat Inbox
-        </button>
-        <button class="crm-tab-btn" id="tabBtnLeads" onclick="switchCRMTab('leads')">
-          <i class="fa-solid fa-user-plus"></i> Lead Management (<span id="tabLeadBadge">0</span>)
-        </button>
-        <button class="crm-tab-btn" id="tabBtnPipeline" onclick="switchCRMTab('pipeline')">
-          <i class="fa-solid fa-kanban"></i> Sales Pipeline
-        </button>
-        <button class="crm-tab-btn" id="tabBtnBookings" onclick="switchCRMTab('bookings')">
-          <i class="fa-solid fa-list-check"></i> Bookings & Contacts (<span id="tabBookingBadge">0</span>)
-        </button>
-        <button class="crm-tab-btn" id="tabBtnBroadcast" onclick="switchCRMTab('broadcast')">
-          <i class="fa-solid fa-bullhorn"></i> Broadcast Campaigns
-        </button>
-        <button class="crm-tab-btn" id="tabBtnAnalytics" onclick="switchCRMTab('analytics')">
-          <i class="fa-solid fa-chart-pie"></i> Revenue Analytics
-        </button>
-        <button class="crm-tab-btn" id="tabBtnSettings" onclick="switchCRMTab('settings')">
-          <i class="fa-solid fa-robot"></i> Auto-Bots & Settings
+      <!-- Simplified Single Unified CRM Navigation Header -->
+      <div class="crm-nav-tabs" style="gap: 8px; padding: 0.8rem 1.5rem; background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center;">
+        <div style="font-weight: 700; color: var(--accent-gold); font-size: 1rem; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-list-check"></i> Unified Leads & Safari Bookings Dashboard
+        </div>
+        <button class="btn btn-primary" onclick="openAddLeadModal()" style="padding: 0.4rem 1rem; font-size: 0.8rem;">
+          <i class="fa-solid fa-plus"></i> Add New Lead
         </button>
       </div>
 
       <div class="crm-body" style="padding: 1.8rem; overflow-y: auto;">
-        <!-- TAB 0: Lead Management Center -->
-        <div id="crmTabViewLeads" style="display: none;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
-            <div>
-              <h3 style="color: var(--accent-gold); margin: 0; display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-address-book"></i> Safari Lead Management & CRM Contacts
-              </h3>
-              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">Track customer leads, group sizes, SIM networks, budget ranges, and conversion status.</p>
-            </div>
-            <button class="btn btn-primary" onclick="openAddLeadModal()" style="padding: 0.5rem 1.2rem;">
-              <i class="fa-solid fa-plus"></i> Add New Lead
-            </button>
-          </div>
-
-          <!-- Lead Management Table -->
-          <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden;">
-            <table class="crm-table" style="width: 100%; border-collapse: collapse;">
-              <thead>
-                <tr style="background: rgba(0,0,0,0.4); text-align: left; font-size: 0.8rem; color: var(--text-muted);">
-                  <th style="padding: 0.8rem 1rem;">Lead ID</th>
-                  <th style="padding: 0.8rem 1rem;">Customer Name</th>
-                  <th style="padding: 0.8rem 1rem;">Phone / WhatsApp</th>
-                  <th style="padding: 0.8rem 1rem;">Package Preference</th>
-                  <th style="padding: 0.8rem 1rem;">Guests</th>
-                  <th style="padding: 0.8rem 1rem;">SIM Network</th>
-                  <th style="padding: 0.8rem 1rem;">Est. Budget</th>
-                  <th style="padding: 0.8rem 1rem;">Lead Status</th>
-                  <th style="padding: 0.8rem 1rem;">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="crmLeadTableBody">
-                <tr><td colspan="9" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">No leads created yet. Click "Add New Lead" or collect via WhatsApp Bot!</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <!-- TAB 1: Shared WhatsApp Chat Inbox (ArnasDon/wacrm Layout) -->
-        <div id="crmTabViewInbox">
-          <div style="display: grid; grid-template-columns: 300px 1fr; gap: 1.5rem; height: 500px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden;">
-            <!-- Contacts Left Sidebar -->
-            <div style="border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column;">
-              <div style="padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.3);">
-                <input type="text" class="form-control" placeholder="🔍 Search conversations..." style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
-              </div>
-              <div style="overflow-y: auto; flex: 1;" id="crmInboxContactList">
-                <div style="padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; background: rgba(230,184,78,0.1);" onclick="selectInboxChat('SAF-735988', 'Rahul Nair', '+91 9497178403')">
-                  <div style="font-weight: 700; color: var(--accent-gold); font-size: 0.9rem;">Rahul Nair</div>
-                  <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">+91 9497178403 • Half Day Safari</div>
-                  <div style="font-size: 0.75rem; color: var(--success-green); margin-top: 4px;">"Hello! Ready for safari..."</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Active Chat Thread View -->
-            <div style="display: flex; flex-direction: column; height: 100%;">
-              <div style="padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center;">
-                <div>
-                  <h4 style="color: var(--accent-gold); margin: 0; font-size: 1rem;" id="inboxActiveName">Rahul Nair</h4>
-                  <span style="font-size: 0.75rem; color: var(--text-muted);" id="inboxActivePhone">+91 9497178403</span>
-                </div>
-                <span class="status-badge Confirmed" id="inboxActiveStatus">Confirmed</span>
-              </div>
-
-              <!-- Message History View -->
-              <div style="flex: 1; padding: 1.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;" id="inboxMessagesContainer">
-                <div style="align-self: flex-start; background: rgba(255,255,255,0.08); padding: 0.8rem 1rem; border-radius: 12px; max-width: 75%; font-size: 0.88rem;">
-                  Hello! I booked the Half Day Off-Road Safari for 2 guests on Sep 30. Can you send driver details?
-                  <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 4px;">10:14 AM • Customer</div>
-                </div>
-
-                <div style="align-self: flex-end; background: #128C7E; color: #fff; padding: 0.8rem 1rem; border-radius: 12px; max-width: 75%; font-size: 0.88rem;">
-                  Hello Rahul! 🌿 Your booking SAF-735988 is confirmed! Our driver details will be shared on WhatsApp 2 hours prior to departure.
-                  <div style="font-size: 0.7rem; color: rgba(255,255,255,0.7); margin-top: 4px;">10:15 AM • Auto-Bot</div>
-                </div>
-              </div>
-
-              <!-- Chat Input Form -->
-              <form onsubmit="sendInboxMessage(event)" style="padding: 1rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; gap: 10px;">
-                <input type="text" id="inboxReplyInput" class="form-control" placeholder="Type WhatsApp message..." style="flex: 1;" required>
-                <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1.2rem;">
-                  <i class="fa-solid fa-paper-plane"></i> Send
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 2: Kanban Sales Pipeline (ArnasDon/wacrm Drag-and-Drop) -->
-        <div id="crmTabViewPipeline" style="display: none;">
-          <h3 style="color: var(--accent-gold); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px;">
-            <i class="fa-solid fa-kanban"></i> Safari Sales & Lead Pipeline Board
-          </h3>
-
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem;">
-            <!-- Column 1: New Enquiries -->
-            <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.2rem;">
-              <div style="font-weight: 700; color: var(--pending-orange); font-size: 0.9rem; text-transform: uppercase; margin-bottom: 1rem; display: flex; justify-content: space-between;">
-                <span>📥 New Enquiries</span>
-                <span style="background: rgba(253,126,20,0.2); padding: 2px 8px; border-radius: 12px; font-size: 0.75rem;">1</span>
-              </div>
-              <div class="crm-kpi-card" style="margin-bottom: 0.8rem; border-left: 3px solid var(--pending-orange);">
-                <div style="font-weight: 700; color: var(--text-main);">Arun Joseph</div>
-                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">+91 97777 88888 • 8 Guests</div>
-                <div style="font-weight: 700; color: var(--accent-gold); margin-top: 6px;">₹7,316</div>
-                <button class="btn btn-outline" onclick="movePipelineStage('SAF-606615', 'Confirmed')" style="margin-top: 8px; padding: 0.2rem 0.5rem; font-size: 0.72rem; width: 100%;">
-                  Move to Confirmed 👉
-                </button>
-              </div>
-            </div>
-
-            <!-- Column 2: Confirmed Bookings -->
-            <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.2rem;">
-              <div style="font-weight: 700; color: var(--success-green); font-size: 0.9rem; text-transform: uppercase; margin-bottom: 1rem; display: flex; justify-content: space-between;">
-                <span>✅ Confirmed Permits</span>
-                <span style="background: rgba(32,201,151,0.2); padding: 2px 8px; border-radius: 12px; font-size: 0.75rem;">1</span>
-              </div>
-              <div class="crm-kpi-card" style="margin-bottom: 0.8rem; border-left: 3px solid var(--success-green);">
-                <div style="font-weight: 700; color: var(--text-main);">Rahul Nair</div>
-                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">+91 9497178403 • 2 Guests</div>
-                <div style="font-weight: 700; color: var(--accent-gold); margin-top: 6px;">₹3,658</div>
-                <span class="status-badge Confirmed" style="margin-top: 8px; display: inline-block;">Permit Active</span>
-              </div>
-            </div>
-
-            <!-- Column 3: Completed Safaris -->
-            <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.2rem;">
-              <div style="font-weight: 700; color: var(--accent-gold); font-size: 0.9rem; text-transform: uppercase; margin-bottom: 1rem; display: flex; justify-content: space-between;">
-                <span>🏆 Tour Completed</span>
-                <span style="background: rgba(230,184,78,0.2); padding: 2px 8px; border-radius: 12px; font-size: 0.75rem;">Done</span>
-              </div>
-              <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 2rem;">Completed safari trips appear here.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 3: Bookings Management View -->
-        <div id="crmTabViewBookings" style="display: none;">
+        <div id="crmTabViewBookings" style="display: block;">
           <!-- KPI Summary Banner -->
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.8rem;">
             <div class="crm-kpi-card" style="border-left: 4px solid var(--accent-gold);">
