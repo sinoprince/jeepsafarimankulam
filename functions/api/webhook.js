@@ -133,7 +133,7 @@ export async function onRequest(context) {
               }
             };
 
-            await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
+            await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
               method: 'POST',
               headers: {
                 'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
@@ -142,7 +142,7 @@ export async function onRequest(context) {
               body: JSON.stringify(interactiveListPayload)
             });
           } else {
-            await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
+            await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
               method: 'POST',
               headers: {
                 'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
