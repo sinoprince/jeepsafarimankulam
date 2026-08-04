@@ -29,16 +29,46 @@ export async function onRequest(context) {
         const fromPhone = message.from;
         const text = (message.text?.body || '').trim();
 
-        if (phoneId && fromPhone) {
-          const menuText = `🌿 *WELCOME TO JEEP SAFARI MANKULAM!* 🌿\n\n` +
-            `Please select an option by replying with a number (*1 to 6*):\n\n` +
-            `1️⃣ *Half Day Off-Road Safari* (₹3,100 / Jeep)\n` +
-            `2️⃣ *Full Day Off-Road Expedition* (₹6,000 / Jeep)\n` +
-            `3️⃣ *Munnar Sightseeing Tour* (₹6,000 / Jeep)\n` +
-            `4️⃣ *1N/2D Jungle Resort Stay & Safari* (₹13,500)\n` +
-            `5️⃣ *2N/3D Premium Residency & Dual Safari* (₹30,000)\n` +
-            `6️⃣ 👤 *Talk to Human Manager / Custom Enquiry*\n\n` +
-            `💬 *Reply 1, 2, 3, 4, 5, or 6 to proceed!*`;
+          const interactiveListPayload = {
+            messaging_product: 'whatsapp',
+            recipient_type: 'individual',
+            to: fromPhone,
+            type: 'interactive',
+            interactive: {
+              type: 'list',
+              header: {
+                type: 'text',
+                text: '🌿 JEEP SAFARI MANKULAM 🌿'
+              },
+              body: {
+                text: 'Welcome! Tap "See all options" below to choose your safari package or talk to our manager.'
+              },
+              footer: {
+                text: 'Select an option to proceed'
+              },
+              action: {
+                button: 'See all options',
+                sections: [
+                  {
+                    title: 'Off-Road Safaris',
+                    rows: [
+                      { id: 'opt_1', title: 'Half Day Off-Road Safari', description: '₹3,100 / Jeep - 4 Hours Forest Trail' },
+                      { id: 'opt_2', title: 'Full Day Expedition', description: '₹6,000 / Jeep - Full Day Waterfalls' },
+                      { id: 'opt_3', title: 'Munnar Sightseeing Tour', description: '₹6,000 / Jeep - Tea Gardens & Lakes' }
+                    ]
+                  },
+                  {
+                    title: 'Stays & Custom Enquiries',
+                    rows: [
+                      { id: 'opt_4', title: '1N/2D Jungle Resort Stay', description: '₹13,500 - Stay & Safari Included' },
+                      { id: 'opt_5', title: '2N/3D Premium Residency', description: '₹30,000 - Luxury Stay & Dual Safari' },
+                      { id: 'opt_6', title: '👤 Talk to Human Manager', description: 'Direct Custom Enquiry' }
+                    ]
+                  }
+                ]
+              }
+            }
+          };
 
           await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
             method: 'POST',
@@ -46,12 +76,7 @@ export async function onRequest(context) {
               'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
               'Content-Type': 'application/json'
             },
-            body: JSON.stringify({
-              messaging_product: 'whatsapp',
-              to: fromPhone,
-              type: 'text',
-              text: { body: menuText }
-            })
+            body: JSON.stringify(interactiveListPayload)
           });
         }
       }
