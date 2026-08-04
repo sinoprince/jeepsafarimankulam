@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Fetch system configuration from backend
 async function fetchConfig() {
   try {
-    const res = await fetch('/api/config');
+    const res = await fetch(`${BACKEND_URL}/api/config`);
     if (res.ok) {
       currentConfig = await res.json();
       document.getElementById('invGstRate').innerText = currentConfig.gstRate || 18;
@@ -49,10 +49,21 @@ async function fetchConfig() {
       }
 
       updateCalculation();
+    } else {
+      useDefaultConfig();
     }
   } catch (err) {
-    console.log('Using local client defaults for configuration');
+    useDefaultConfig();
   }
+}
+
+function useDefaultConfig() {
+  document.getElementById('invGstRate').innerText = 18;
+  document.getElementById('invUpiId').innerText = 'sinoprince366@okhdfcbank';
+  if (document.getElementById('cfgUpiId')) document.getElementById('cfgUpiId').value = 'sinoprince366@okhdfcbank';
+  if (document.getElementById('cfgGstRate')) document.getElementById('cfgGstRate').value = 18;
+  if (document.getElementById('cfgPassword')) document.getElementById('cfgPassword').value = 'admin123';
+  if (document.getElementById('cfgAdminPhone')) document.getElementById('cfgAdminPhone').value = '+91 9497178403';
 }
 
 // Select Package from Grid
@@ -209,15 +220,24 @@ let allBookingsCache = [];
 async function loadBookings() {
   const tbody = document.getElementById('crmTableBody');
   try {
-    const res = await fetch('/api/bookings');
+    const res = await fetch(`${BACKEND_URL}/api/bookings`);
     if (res.ok) {
       allBookingsCache = await res.json();
       updateCRMKPIs(allBookingsCache);
       renderCRMTable(allBookingsCache);
+    } else {
+      loadLocalStorageBookings();
     }
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: #ff6b6b;">Error loading CRM data.</td></tr>`;
+    loadLocalStorageBookings();
   }
+}
+
+function loadLocalStorageBookings() {
+  const localData = JSON.parse(localStorage.getItem('mankulam_bookings') || '[]');
+  allBookingsCache = localData;
+  updateCRMKPIs(allBookingsCache);
+  renderCRMTable(allBookingsCache);
 }
 
 // Switch CRM Navigation Tabs (Inbox, Pipeline, Bookings, Broadcast, Analytics, Settings)
