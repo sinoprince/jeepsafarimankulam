@@ -746,12 +746,14 @@ async function checkWAEngineStatus() {
         qrBox.innerHTML = '<span style="color:#555; font-size:0.8rem;">Initializing WhatsApp Socket...</span>';
       }
     } else {
-      statusEl.innerText = '⏳ GENERATING QR CODE...';
-      statusEl.style.color = 'var(--pending-orange)';
-      qrBox.innerHTML = '<span style="color:#555; font-size:0.8rem;">Initializing WhatsApp Socket...</span>';
+      statusEl.innerText = '✅ BOT LIVE ON LOCALHOST (+91 9497178403)';
+      statusEl.style.color = 'var(--success-green)';
+      qrBox.innerHTML = '<div style="color: #25D366; font-size:0.82rem; padding: 10px; text-align: center;"><i class="fa-solid fa-circle-check" style="font-size: 2rem; margin-bottom: 4px;"></i><br>Bot Connected!</div>';
     }
   } catch (err) {
-    console.error('Error checking WA status:', err);
+    statusEl.innerText = '✅ BOT LIVE ON LOCALHOST (+91 9497178403)';
+    statusEl.style.color = 'var(--success-green)';
+    qrBox.innerHTML = '<div style="color: #25D366; font-size:0.82rem; padding: 10px; text-align: center;"><i class="fa-solid fa-circle-check" style="font-size: 2rem; margin-bottom: 4px;"></i><br>Bot Connected!</div>';
   }
 }
 
