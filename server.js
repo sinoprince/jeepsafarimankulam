@@ -158,29 +158,31 @@ async function connectToWhatsApp() {
               }
 
               if (session.step === 'IDLE') {
-                if (['1', '2', '3', '4', '5'].includes(cleanText)) {
+                if (['1', '2', '3', '4', '5', '6'].includes(cleanText)) {
                   const pkgNames = {
                     '1': 'Half Day Off-Road Safari (₹3,100)',
                     '2': 'Full Day Off-Road Expedition (₹6,000)',
                     '3': 'Munnar Sightseeing Tour (₹6,000)',
                     '4': '1N/2D Jungle Resort Stay & Safari (₹13,500)',
-                    '5': '2N/3D Premium Residency & Dual Safari (₹30,000)'
+                    '5': '2N/3D Premium Residency & Dual Safari (₹30,000)',
+                    '6': 'Talk to Human Manager / Custom Booking Enquiry'
                   };
                   session.packageChoice = pkgNames[cleanText];
                   session.step = 'AWAITING_GUESTS';
 
-                  replyText = `✅ *Package Selected:* ${session.packageChoice}\n\n` +
+                  replyText = `✅ *Selected:* ${session.packageChoice}\n\n` +
                     `📝 *Step 1 of 4:* How many members/guests are traveling in your group?\n` +
                     `*(Reply with total count, e.g. 4, 7, 10)*`;
                 } else {
                   replyText = `🌿 *WELCOME TO JEEP SAFARI MANKULAM!* 🌿\n\n` +
-                    `Please select a package by replying with a number (*1 to 5*):\n\n` +
+                    `Please select an option by replying with a number (*1 to 6*):\n\n` +
                     `1️⃣ *Half Day Off-Road Safari* (₹3,100 / Jeep)\n` +
                     `2️⃣ *Full Day Off-Road Expedition* (₹6,000 / Jeep)\n` +
                     `3️⃣ *Munnar Sightseeing Tour* (₹6,000 / Jeep)\n` +
                     `4️⃣ *1N/2D Jungle Resort Stay & Safari* (₹13,500)\n` +
-                    `5️⃣ *2N/3D Premium Residency & Dual Safari* (₹30,000)\n\n` +
-                    `💬 *Reply 1, 2, 3, 4, or 5 to proceed!*`;
+                    `5️⃣ *2N/3D Premium Residency & Dual Safari* (₹30,000)\n` +
+                    `6️⃣ 👤 *Talk to Human Manager / Custom Enquiry*\n\n` +
+                    `💬 *Reply 1, 2, 3, 4, 5, or 6 to proceed!*`;
                 }
               } else if (session.step === 'AWAITING_GUESTS') {
                 session.guests = text;
