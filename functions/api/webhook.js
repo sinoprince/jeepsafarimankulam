@@ -99,6 +99,7 @@ export async function onRequest(context) {
           }
 
           if (sendInteractiveList) {
+            // First send interactive list message
             const interactiveListPayload = {
               messaging_product: 'whatsapp',
               recipient_type: 'individual',
@@ -133,7 +134,7 @@ export async function onRequest(context) {
               }
             };
 
-            await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
+            const res1 = await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
               method: 'POST',
               headers: {
                 'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
@@ -141,6 +142,33 @@ export async function onRequest(context) {
               },
               body: JSON.stringify(interactiveListPayload)
             });
+
+            // If interactive list fails or is not supported by recipient client, send fallback text menu
+            if (!res1.ok) {
+              const fallbackText = `🌿 *WELCOME TO JEEP SAFARI MANKULAM!* 🌿\n\n` +
+                `Please reply with a number (*1 to 6*):\n\n` +
+                `1️⃣ *Half Day Off-Road Safari* (₹3,100)\n` +
+                `2️⃣ *Full Day Expedition* (₹6,000)\n` +
+                `3️⃣ *Munnar Sightseeing Tour* (₹6,000)\n` +
+                `4️⃣ *1N/2D Jungle Resort Stay* (₹13,500)\n` +
+                `5️⃣ *2N/3D Premium Residency* (₹30,000)\n` +
+                `6️⃣ 👤 *Talk to Human Manager*\n\n` +
+                `💬 *Reply 1, 2, 3, 4, 5, or 6 to proceed!*`;
+
+              await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
+                method: 'POST',
+                headers: {
+                  'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                  messaging_product: 'whatsapp',
+                  to: fromPhone,
+                  type: 'text',
+                  text: { body: fallbackText }
+                })
+              });
+            }
           } else {
             await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
               method: 'POST',
