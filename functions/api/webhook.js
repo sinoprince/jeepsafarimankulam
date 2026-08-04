@@ -133,7 +133,7 @@ export async function onRequest(context) {
               }
             };
 
-            const metaRes = await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
+            await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
               method: 'POST',
               headers: {
                 'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
@@ -141,32 +141,6 @@ export async function onRequest(context) {
               },
               body: JSON.stringify(interactiveListPayload)
             });
-
-            if (!metaRes.ok) {
-              const menuTextFallback = `🌿 *WELCOME TO JEEP SAFARI MANKULAM!* 🌿\n\n` +
-                `Please select an option by replying with a number (*1 to 6*):\n\n` +
-                `1️⃣ *Half Day Off-Road Safari* (₹3,100 / Jeep)\n` +
-                `2️⃣ *Full Day Off-Road Expedition* (₹6,000 / Jeep)\n` +
-                `3️⃣ *Munnar Sightseeing Tour* (₹6,000 / Jeep)\n` +
-                `4️⃣ *1N/2D Jungle Resort Stay & Safari* (₹13,500)\n` +
-                `5️⃣ *2N/3D Premium Residency & Dual Safari* (₹30,000)\n` +
-                `6️⃣ 👤 *Talk to Human Manager / Custom Enquiry*\n\n` +
-                `💬 *Reply 1, 2, 3, 4, 5, or 6 to proceed!*`;
-
-              await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
-                method: 'POST',
-                headers: {
-                  'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
-                  'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                  messaging_product: 'whatsapp',
-                  to: fromPhone,
-                  type: 'text',
-                  text: { body: menuTextFallback }
-                })
-              });
-            }
           } else {
             await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
               method: 'POST',
