@@ -614,15 +614,9 @@ function openCRMModal() {
   if (!isAuthenticated) {
     document.getElementById('adminAuthModal').classList.add('active');
   } else {
-    if (data.freeBotUrls) {
-      document.getElementById('btnFreeWaCustomer').href = data.freeBotUrls.freeWaUrlCustomer;
-      document.getElementById('btnFreeWaAdmin').href = data.freeBotUrls.freeWaUrlAdmin;
-    }
-
-    // Display Generated Invoice Modal
-    document.getElementById('bookingModal').classList.add('active');
     document.getElementById('crmModal').classList.add('active');
     loadBookings();
+    checkWAEngineStatus();
   }
 }
 
@@ -642,6 +636,7 @@ async function submitAdminLogin(e) {
       document.getElementById('adminPassInput').value = '';
       document.getElementById('crmModal').classList.add('active');
       loadBookings();
+      checkWAEngineStatus();
     } else {
       alert('❌ Incorrect Admin Password! Access Denied.');
     }
@@ -662,6 +657,7 @@ async function submitAdminLogin(e) {
       document.getElementById('adminPassInput').value = '';
       document.getElementById('crmModal').classList.add('active');
       loadBookings();
+      checkWAEngineStatus();
     } else {
       alert('❌ Incorrect Admin Password! Access Denied.');
     }
@@ -672,6 +668,7 @@ async function submitAdminLogin(e) {
       document.getElementById('adminPassInput').value = '';
       document.getElementById('crmModal').classList.add('active');
       loadBookings();
+      checkWAEngineStatus();
     } else {
       alert('❌ Incorrect Admin Password! Access Denied.');
     }
