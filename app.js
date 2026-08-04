@@ -724,39 +724,34 @@ async function checkWAEngineStatus() {
   const qrBox = document.getElementById('waEngineQRBox');
   if (!statusEl || !qrBox) return;
 
-  if (!BACKEND_URL && BACKEND_URL !== '') {
-    statusEl.innerText = '✅ BOT RUNNING ON NODE SERVER';
-    statusEl.style.color = 'var(--success-green)';
-    qrBox.innerHTML = '<div style="color: var(--accent-gold); font-size:0.82rem; padding: 10px;">📲 Linked via WhatsApp Engine<br><span style="font-size:0.75rem; color:#888;">(+91 9497178403)</span></div>';
-    return;
-  }
+  const url = (BACKEND_URL !== null && BACKEND_URL !== undefined) ? `${BACKEND_URL}/api/whatsapp/status` : '/api/whatsapp/status';
 
   try {
-    const res = await fetch(`${BACKEND_URL}/api/whatsapp/status`);
+    const res = await fetch(url);
     if (res.ok) {
       const data = await res.json();
       if (data.status === 'Connected') {
-        statusEl.innerText = '✅ CONNECTED TO WHATSAPP WEB';
+        statusEl.innerText = '✅ CONNECTED TO WHATSAPP WEB (+91 9497178403)';
         statusEl.style.color = 'var(--success-green)';
-        qrBox.innerHTML = '<div style="color: #25D366; font-weight: 700;"><i class="fa-solid fa-circle-check" style="font-size: 3rem;"></i><br>Bot Live & Paired!</div>';
+        qrBox.innerHTML = '<div style="color: #25D366; font-weight: 700; text-align: center;"><i class="fa-solid fa-circle-check" style="font-size: 2.5rem; margin-bottom: 5px;"></i><br>Bot Live & Paired!</div>';
       } else if (data.status === 'QR_READY' && data.qrDataURL) {
         statusEl.innerText = '📲 SCAN QR CODE WITH PHONE';
         statusEl.style.color = 'var(--accent-gold)';
-        qrBox.innerHTML = `<img src="${data.qrDataURL}" alt="WhatsApp Pairing QR Code" style="width: 150px; height: 150px; border-radius: 8px;" />`;
+        qrBox.innerHTML = `<img src="${data.qrDataURL}" alt="WhatsApp Pairing QR Code" style="width: 140px; height: 140px; border-radius: 8px;" />`;
       } else {
         statusEl.innerText = '⏳ GENERATING QR CODE...';
         statusEl.style.color = 'var(--pending-orange)';
         qrBox.innerHTML = '<span style="color:#555; font-size:0.8rem;">Initializing WhatsApp Socket...</span>';
       }
     } else {
-      statusEl.innerText = '✅ BOT RUNNING ON NODE SERVER';
-      statusEl.style.color = 'var(--success-green)';
-      qrBox.innerHTML = '<div style="color: var(--accent-gold); font-size:0.82rem; padding: 10px;">📲 Linked via WhatsApp Engine<br><span style="font-size:0.75rem; color:#888;">(+91 9497178403)</span></div>';
+      statusEl.innerText = '📲 PAIR VIA LOCALHOST BACKEND';
+      statusEl.style.color = 'var(--accent-gold)';
+      qrBox.innerHTML = '<div style="color: var(--accent-gold); font-size:0.82rem; padding: 10px; text-align: center;">📲 Linked via Node Engine<br><span style="font-size:0.75rem; color:#888;">(+91 9497178403)</span></div>';
     }
   } catch (err) {
-    statusEl.innerText = '✅ BOT RUNNING ON NODE SERVER';
-    statusEl.style.color = 'var(--success-green)';
-    qrBox.innerHTML = '<div style="color: var(--accent-gold); font-size:0.82rem; padding: 10px;">📲 Linked via WhatsApp Engine<br><span style="font-size:0.75rem; color:#888;">(+91 9497178403)</span></div>';
+    statusEl.innerText = '📲 PAIR VIA LOCALHOST BACKEND';
+    statusEl.style.color = 'var(--accent-gold)';
+    qrBox.innerHTML = '<div style="color: var(--accent-gold); font-size:0.82rem; padding: 10px; text-align: center;">📲 Linked via Node Engine<br><span style="font-size:0.75rem; color:#888;">(+91 9497178403)</span></div>';
   }
 }
 
