@@ -1,47 +1,37 @@
 const META_ACCESS_TOKEN = 'EAAMfjpyzcNoBSKDXnPc2tZApXyTY6wZCrj4XQBkYhc2aJUI7rDzwNZBBKEvpKXir1fzsYm0gCxFXyVpOQfkRS7kXNKysufGWeIqW66Dv7KZCXCd94BZA1HsbpAg7ZCcciRlEiFsd9VKZBqC0iZCTwARP35E4kxTXSEsgXas7AaOTmMvmunhFBSRqhsYVeEmZCzK9BHU5eqGft7HmZAMd0IfslCtZAXYcHviTDOObfJEk91i0RnA25qQ11Yvv1jVEZCleMAkASZCfY8DPEVQzZCdAGjMy4UhcjL';
-const userStateMap = {};
 
 export async function onRequest(context) {
   const req = context.request;
   const url = new URL(req.url);
 
+  // Webhook Verification (GET)
   if (req.method === 'GET') {
     const mode = url.searchParams.get('hub.mode');
     const token = url.searchParams.get('hub.verify_token');
     const challenge = url.searchParams.get('hub.challenge');
 
     if (mode === 'subscribe' && token === 'mankulam_jeep_safari_token') {
-      return new Response(challenge, {
-        status: 200,
-        headers: { 'Content-Type': 'text/plain' }
-      });
+      return new Response(challenge, { status: 200, headers: { 'Content-Type': 'text/plain' } });
     }
     return new Response('Forbidden', { status: 403 });
   }
 
+  // Incoming Message Webhook Event (POST)
   if (req.method === 'POST') {
     try {
       const data = await req.json();
 
-      if (data.object && data.entry && data.entry[0].changes && data.entry[0].changes[0].value.messages) {
+      if (data.object && data.entry && data.entry[0].changes && data.entry[0].changes[0].value?.messages) {
         const value = data.entry[0].changes[0].value;
-        const phoneId = value.metadata?.phone_number_id;
+        const phoneId = value.metadata?.phone_number_id || '1275428075647093';
         const message = value.messages[0];
         const fromPhone = message.from;
         
-        let selectedId = message.interactive?.list_reply?.id;
-        let selectedTitle = message.interactive?.list_reply?.title;
-        let text = (message.text?.body || '').trim();
+        const text = (message.text?.body || '').trim();
+        const selectedId = message.interactive?.list_reply?.id;
+        const selectedTitle = message.interactive?.list_reply?.title;
 
-        if (phoneId && fromPhone) {
-          if (!userStateMap[fromPhone]) {
-            userStateMap[fromPhone] = { step: 'IDLE' };
-          }
-          const session = userStateMap[fromPhone];
-
-          let replyText = '';
-          let sendInteractiveList = false;
-
+        if (fromPhone) {
           if (selectedId || ['1','2','3','4','5','6'].includes(text)) {
             const pkgNames = {
               'opt_1': 'Half Day Off-Road Safari (₹3,100)',
@@ -57,137 +47,21 @@ export async function onRequest(context) {
               '5': '2N/3D Premium Residency (₹30,000)',
               '6': 'Talk to Human Manager / Custom Enquiry'
             };
+            const choice = selectedTitle || pkgNames[selectedId || text];
 
-            session.packageChoice = selectedTitle || pkgNames[selectedId || text];
-            session.step = 'AWAITING_GUESTS';
-            replyText = `✅ *Selected Package:* ${session.packageChoice}\n\n` +
+            const replyText = `✅ *Selected Package:* ${choice}\n\n` +
               `📝 *Step 1 of 4:* How many members/guests are traveling in your group?\n` +
               `*(Reply with total count, e.g. 4, 7, 10)*`;
-          } else if (session.step === 'AWAITING_GUESTS' && text) {
-            session.guests = text;
-            session.step = 'AWAITING_ARRIVAL';
-            replyText = `👥 *Group Members:* ${session.guests}\n\n` +
-              `⏱️ *Step 2 of 4:* What is your expected arrival date & time at Mankulam / Munnar?\n` +
-              `*(e.g. Tomorrow 10 AM, 15th Sept Morning)*`;
-          } else if (session.step === 'AWAITING_ARRIVAL' && text) {
-            session.arrivalTime = text;
-            session.step = 'AWAITING_SIM';
-            replyText = `📍 *Expected Arrival:* ${session.arrivalTime}\n\n` +
-              `📱 *Step 3 of 4:* Which mobile SIM card network are you using?\n` +
-              `*(Coverage varies in forest trails: Jio / Airtel / BSNL / Vi)*`;
-          } else if (session.step === 'AWAITING_SIM' && text) {
-            session.simProvider = text;
-            session.step = 'AWAITING_BUDGET';
-            replyText = `📶 *Mobile Network:* ${session.simProvider}\n\n` +
-              `💰 *Step 4 of 4:* What is your estimated total budget for this safari trip?\n` +
-              `*(e.g. ₹5,000, ₹10,000, Flexible)*`;
-          } else if (session.step === 'AWAITING_BUDGET' && text) {
-            session.budget = text;
-            session.step = 'COMPLETED';
 
-            replyText = `🎉 *THANK YOU FOR YOUR ENQUIRY!* 🎉\n\n` +
-              `📋 *BOOKING SUMMARY DETAILS:*\n` +
-              `• *Package:* ${session.packageChoice}\n` +
-              `• *Guests:* ${session.guests} Members\n` +
-              `• *Arrival:* ${session.arrivalTime}\n` +
-              `• *SIM Network:* ${session.simProvider}\n` +
-              `• *Budget:* ${session.budget}\n\n` +
-              `🌲 Our Expedition Manager will contact you shortly to lock your Jeep permit slot!`;
+            await sendMetaTextMessage(phoneId, fromPhone, replyText);
           } else {
-            session.step = 'IDLE';
-            sendInteractiveList = true;
-          }
-
-          if (sendInteractiveList) {
-            // First send interactive list message
-            const interactiveListPayload = {
-              messaging_product: 'whatsapp',
-              recipient_type: 'individual',
-              to: fromPhone,
-              type: 'interactive',
-              interactive: {
-                type: 'list',
-                header: { type: 'text', text: '🌿 JEEP SAFARI MANKULAM 🌿' },
-                body: { text: 'Welcome! Tap "See all options" below to choose your safari package or talk to our manager.' },
-                footer: { text: 'Select an option to proceed' },
-                action: {
-                  button: 'See all options',
-                  sections: [
-                    {
-                      title: 'Off-Road Safaris',
-                      rows: [
-                        { id: 'opt_1', title: 'Half Day Safari', description: '₹3,100 / Jeep - 4 Hours Forest Trail' },
-                        { id: 'opt_2', title: 'Full Day Expedition', description: '₹6,000 / Jeep - Full Day Waterfalls' },
-                        { id: 'opt_3', title: 'Munnar Tour', description: '₹6,000 / Jeep - Tea Gardens & Lakes' }
-                      ]
-                    },
-                    {
-                      title: 'Stays & Custom',
-                      rows: [
-                        { id: 'opt_4', title: '1N/2D Resort Stay', description: '₹13,500 - Stay & Safari Included' },
-                        { id: 'opt_5', title: '2N/3D Premium Stay', description: '₹30,000 - Luxury Stay & Dual Safari' },
-                        { id: 'opt_6', title: 'Talk to Manager', description: 'Direct Custom Enquiry' }
-                      ]
-                    }
-                  ]
-                }
-              }
-            };
-
-            const res1 = await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
-              method: 'POST',
-              headers: {
-                'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify(interactiveListPayload)
-            });
-
-            // If interactive list fails or is not supported by recipient client, send fallback text menu
-            if (!res1.ok) {
-              const fallbackText = `🌿 *WELCOME TO JEEP SAFARI MANKULAM!* 🌿\n\n` +
-                `Please reply with a number (*1 to 6*):\n\n` +
-                `1️⃣ *Half Day Off-Road Safari* (₹3,100)\n` +
-                `2️⃣ *Full Day Expedition* (₹6,000)\n` +
-                `3️⃣ *Munnar Sightseeing Tour* (₹6,000)\n` +
-                `4️⃣ *1N/2D Jungle Resort Stay* (₹13,500)\n` +
-                `5️⃣ *2N/3D Premium Residency* (₹30,000)\n` +
-                `6️⃣ 👤 *Talk to Human Manager*\n\n` +
-                `💬 *Reply 1, 2, 3, 4, 5, or 6 to proceed!*`;
-
-              await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
-                method: 'POST',
-                headers: {
-                  'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
-                  'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                  messaging_product: 'whatsapp',
-                  to: fromPhone,
-                  type: 'text',
-                  text: { body: fallbackText }
-                })
-              });
-            }
-          } else {
-            await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
-              method: 'POST',
-              headers: {
-                'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify({
-                messaging_product: 'whatsapp',
-                to: fromPhone,
-                type: 'text',
-                text: { body: replyText }
-              })
-            });
+            // Send Interactive List Message ("See all options")
+            await sendMetaListMessage(phoneId, fromPhone);
           }
         }
       }
     } catch (e) {
-      console.error('Error handling Meta Webhook POST:', e);
+      console.error('Error in Webhook POST handler:', e);
     }
 
     return new Response(JSON.stringify({ success: true }), {
@@ -195,6 +69,95 @@ export async function onRequest(context) {
       headers: { 'Content-Type': 'application/json' }
     });
   }
+
+  return new Response('Method Not Allowed', { status: 405 });
+}
+
+// Helper to send plain text message via Meta Graph API v18.0
+async function sendMetaTextMessage(phoneId, toPhone, messageBody) {
+  try {
+    await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        messaging_product: 'whatsapp',
+        to: toPhone,
+        type: 'text',
+        text: { body: messageBody }
+      })
+    });
+  } catch (err) {
+    console.error('Error sending Meta text message:', err);
+  }
+}
+
+// Helper to send Interactive List Message ("See all options") via Meta Graph API v18.0
+async function sendMetaListMessage(phoneId, toPhone) {
+  const payload = {
+    messaging_product: 'whatsapp',
+    recipient_type: 'individual',
+    to: toPhone,
+    type: 'interactive',
+    interactive: {
+      type: 'list',
+      header: { type: 'text', text: '🌿 JEEP SAFARI MANKULAM 🌿' },
+      body: { text: 'Welcome! Tap "See all options" below to choose your safari package or talk to our manager.' },
+      footer: { text: 'Select an option to proceed' },
+      action: {
+        button: 'See all options',
+        sections: [
+          {
+            title: 'Off-Road Safaris',
+            rows: [
+              { id: 'opt_1', title: 'Half Day Safari', description: '₹3,100 / Jeep - 4 Hours Forest Trail' },
+              { id: 'opt_2', title: 'Full Day Expedition', description: '₹6,000 / Jeep - Full Day Waterfalls' },
+              { id: 'opt_3', title: 'Munnar Tour', description: '₹6,000 / Jeep - Tea Gardens & Lakes' }
+            ]
+          },
+          {
+            title: 'Stays & Custom',
+            rows: [
+              { id: 'opt_4', title: '1N/2D Resort Stay', description: '₹13,500 - Stay & Safari Included' },
+              { id: 'opt_5', title: '2N/3D Premium Stay', description: '₹30,000 - Luxury Stay & Dual Safari' },
+              { id: 'opt_6', title: 'Talk to Manager', description: 'Direct Custom Enquiry' }
+            ]
+          }
+        ]
+      }
+    }
+  };
+
+  try {
+    const res = await fetch(`https://graph.facebook.com/v18.0/${phoneId}/messages`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+      // Fallback text menu if interactive list is not delivered
+      const fallbackText = `🌿 *WELCOME TO JEEP SAFARI MANKULAM!* 🌿\n\n` +
+        `Please select an option by replying with a number (*1 to 6*):\n\n` +
+        `1️⃣ *Half Day Off-Road Safari* (₹3,100 / Jeep)\n` +
+        `2️⃣ *Full Day Off-Road Expedition* (₹6,000 / Jeep)\n` +
+        `3️⃣ *Munnar Sightseeing Tour* (₹6,000 / Jeep)\n` +
+        `4️⃣ *1N/2D Jungle Resort Stay & Safari* (₹13,500)\n` +
+        `5️⃣ *2N/3D Premium Residency & Dual Safari* (₹30,000)\n` +
+        `6️⃣ 👤 *Talk to Human Manager / Custom Enquiry*\n\n` +
+        `💬 *Reply 1, 2, 3, 4, 5, or 6 to proceed!*`;
+
+      await sendMetaTextMessage(phoneId, toPhone, fallbackText);
+    }
+  } catch (err) {
+    console.error('Error sending Meta list message:', err);
+  }
+}
 
   return new Response('Method Not Allowed', { status: 405 });
 }
