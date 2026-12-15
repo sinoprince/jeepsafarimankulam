@@ -1,0 +1,17 @@
+# Keep the Docker build context small and free of local secrets/data.
+node_modules
+.next
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+prisma/*.db
+prisma/*.db-journal
+data
+npm-debug.log*
+*.tsbuildinfo
+Dockerfile
+docker-compose.yml
+README.md
+DEPLOY-NORTHFLANK.md

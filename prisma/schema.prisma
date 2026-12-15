@@ -1,0 +1,166 @@
+// MANKULAM — data model
+// SQLite via Prisma. All money values are whole Indian Rupees (INR).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Package {
+  id             String    @id @default(cuid())
+  slug           String    @unique
+  title          String
+  category       String // jeep | tour | trek | guide
+  summary        String
+  description    String
+  location       String
+  duration       String
+  pricePerPerson Int? // INR
+  pricePerJeep   Int? // INR
+  maxGuests      Int       @default(6)
+  highlights     String    @default("[]") // JSON string[]
+  includes       String    @default("[]") // JSON string[]
+  excludes       String    @default("[]") // JSON string[]
+  image          String    @default("/images/hero.jpg")
+  featured       Boolean   @default(false)
+  active         Boolean   @default(true)
+  sortOrder      Int       @default(0)
+  bookings       Booking[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([category, active])
+  @@index([sortOrder])
+}
+
+model Guide {
+  id         String    @id @default(cuid())
+  name       String
+  languages  String // e.g. "English, Malayalam, Tamil"
+  experience Int       @default(3)
+  ratePerDay Int       @default(1500)
+  bio        String    @default("")
+  photo      String    @default("/images/guide.jpg")
+  active     Boolean   @default(true)
+  bookings   Booking[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Booking {
+  id               String    @id @default(cuid())
+  ref              String    @unique
+  packageId        String?
+  package          Package?  @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  guideId          String?
+  guide            Guide?    @relation(fields: [guideId], references: [id], onDelete: SetNull)
+  name             String
+  phone            String
+  email            String?
+  travelDate       String
+  slot             String?
+  adults           Int       @default(1)
+  children         Int       @default(0)
+  jeeps            Int       @default(1)
+  pickup           String?
+  notes            String?
+  amount           Int // total quoted in INR
+  payOption        String    @default("advance") // full | advance | onsite
+  amountDue        Int       @default(0) // online amount for advance/full
+  paymentStatus    String    @default("unpaid") // unpaid | advance_paid | paid | refunded
+  status           String    @default("pending") // pending | confirmed | completed | cancelled
+  razorpayOrderId  String?
+  razorpayPaymentId String?
+  source           String    @default("website") // website | whatsapp | instagram | phone | walkin
+  payments         Payment[]
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([status])
+  @@index([paymentStatus])
+  @@index([createdAt])
+}
+
+model Payment {
+  id        String   @id @default(cuid())
+  bookingId String
+  booking   Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  provider  String   @default("razorpay")
+  orderId   String?
+  paymentId String?
+  amount    Int
+  status    String   @default("created") // created | paid | failed | refunded
+  raw       String?
+  createdAt DateTime @default(now())
+
+  @@index([bookingId])
+}
+
+model Lead {
+  id         String   @id @default(cuid())
+  name       String?
+  phone      String?
+  email      String?
+  channel    String   @default("website") // website | whatsapp | instagram | phone | walkin
+  interest   String?
+  stage      String   @default("new") // new | contacted | quoted | won | lost
+  pax        Int?
+  travelDate String?
+  budget     Int?
+  notes      String?
+  value      Int?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([stage])
+  @@index([createdAt])
+}
+
+model Conversation {
+  id                 String    @id @default(cuid())
+  channel            String // website | whatsapp | instagram
+  externalId         String
+  displayName        String?
+  lastMessageAt      DateTime  @default(now())
+  lastMessagePreview String?
+  botPaused          Boolean   @default(false)
+  messages           Message[]
+  createdAt          DateTime  @default(now())
+
+  @@unique([channel, externalId])
+  @@index([lastMessageAt])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  direction      String // in | out
+  body           String
+  externalId     String?      @unique // provider message id, used to ignore retries
+  meta           String?
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+model BotSession {
+  id         String   @id @default(cuid())
+  channel    String
+  externalId String
+  state      String   @default("main")
+  data       String   @default("{}") // JSON scratchpad
+  updatedAt  DateTime @updatedAt
+
+  @@unique([channel, externalId])
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

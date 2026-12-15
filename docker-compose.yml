@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    container_name: mankulam
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "file:/data/mankulam.db"
+      DB_FILE: "/data/mankulam.db"
+    volumes:
+      - mankulam-data:/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  mankulam-data:
