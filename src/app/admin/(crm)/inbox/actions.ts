@@ -46,28 +46,26 @@ export async function replyToConversation(
     };
   }
 
-  await prisma.$transaction([
-    prisma.message.create({
-      data: {
-        conversationId: conversation.id,
-        direction: "out",
-        body: parsed.data.body,
-        meta: JSON.stringify({
-          channel: conversation.channel,
-          dev: sent.dev || false,
-          by: "owner",
-        }),
-      },
-    }),
-    prisma.conversation.update({
-      where: { id: conversation.id },
-      data: {
-        lastMessageAt: new Date(),
-        lastMessagePreview: parsed.data.body.slice(0, 160),
-        botPaused: true,
-      },
-    }),
-  ]);
+  await prisma.message.create({
+    data: {
+      conversationId: conversation.id,
+      direction: "out",
+      body: parsed.data.body,
+      meta: JSON.stringify({
+        channel: conversation.channel,
+        dev: sent.dev || false,
+        by: "owner",
+      }),
+    },
+  });
+  await prisma.conversation.update({
+    where: { id: conversation.id },
+    data: {
+      lastMessageAt: new Date(),
+      lastMessagePreview: parsed.data.body.slice(0, 160),
+      botPaused: true,
+    },
+  });
 
   revalidatePath("/admin/inbox");
   revalidatePath(`/admin/inbox/${conversation.id}`);

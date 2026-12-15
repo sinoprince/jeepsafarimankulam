@@ -2,9 +2,9 @@
 
 A complete, self-hosted tourism business system for **Mankulam / Munnar** — public website, booking engine, owner CRM, WhatsApp & Instagram concierge bots, and PayU / Razorpay payments.
 
-- **Website:** `https://mankulam.online`
+- **Website:** `https://mankulam.online` (static site) · app: `https://book.mankulam.online`
 - **Business line:** `+91 94971 78403`
-- **Admin desk:** `https://mankulam.online/admin`
+- **Admin desk:** `https://book.mankulam.online/admin`
 
 Everything runs from one Next.js app and one SQLite database. No SaaS subscriptions or WordPress plugins are required. Payment gateways (PayU or Razorpay) and Meta (WhatsApp/Instagram) are optional while you test — you only pay the gateway’s normal transaction fees when you go live.
 
@@ -28,7 +28,7 @@ Everything runs from one Next.js app and one SQLite database. No SaaS subscripti
 
 - Next.js **15.5** (App Router) + React **19**
 - TypeScript + Tailwind CSS **4**
-- Prisma **6** + SQLite
+- Prisma **6** with SQLite locally and **Cloudflare D1** in production (Workers + OpenNext)
 - Zod validation
 - PayU hosted checkout (SHA-512) and Razorpay Orders API
 - Meta Graph API **v23.0**
@@ -76,6 +76,10 @@ npm.cmd run start
 | `npm run setup` | `prisma db push` + idempotent seed |
 | `npm run db:push` | Apply schema changes to SQLite |
 | `npm run db:seed` | Re-seed packages and guides (safe, upserts by slug/name) |
+| `npm run preview` | Build with OpenNext and run in the Workers runtime |
+| `npm run deploy` | Build and deploy to Cloudflare Workers |
+| `npm run cf:d1:migrate:local` / `:remote` | Apply D1 migrations locally / on Cloudflare |
+| `npm run cf:d1:seed:local` / `:remote` | Seed the local / remote D1 database |
 
 ### Photos
 
@@ -266,10 +270,104 @@ Every protected page and every server action independently calls `requireAdmin()
 
 ### Data safety
 
-- The SQLite database lives at `prisma/dev.db` locally (`/data/mankulam.db` in Docker).
-- Back it up before upgrades: stop the app or copy the file, then keep dated copies off the server.
+- Locally the SQLite database lives at `prisma/dev.db` (`/data/mankulam.db` in Docker). In production on Cloudflare the data lives in **D1** (`mankulam-db`).
+- Back up before upgrades: copy the SQLite file, or export D1 with `wrangler d1 export` (see the Cloudflare section).
 - Do not run multiple app replicas against the same SQLite file.
-- `npm run db:push` applies schema changes; review Prisma’s warnings before accepting data loss.
+- `npm run db:push` applies schema changes to SQLite; review Prisma’s warnings before accepting data loss.
+
+---
+
+## Deploy to Cloudflare Workers + D1
+
+Production target: **`https://book.mankulam.online`**. The existing static site at
+`https://mankulam.online` is a separate deployment and is left untouched.
+
+Cloudflare Workers runs the whole Next.js app (public site, CRM, webhooks) through the
+OpenNext adapter, and D1 stores the data. `wrangler.jsonc` holds the bindings;
+`.open-next/` is generated at build time.
+
+> The Workers **Paid** plan ($5/month) is recommended. Next.js server rendering
+> regularly exceeds the free plan's 10 ms CPU limit per request.
+
+### One-time setup
+
+```powershell
+npx.cmd wrangler login
+npx.cmd wrangler d1 create mankulam-db
+```
+
+Copy the returned `database_id` into `wrangler.jsonc` (replace the all-zero placeholder),
+then create the tables and seed content:
+
+```powershell
+npm.cmd run cf:d1:migrate:remote
+npm.cmd run cf:d1:seed:remote
+```
+
+Set the runtime secrets (each command prompts for the value):
+
+```powershell
+npx.cmd wrangler secret put APP_URL              # https://book.mankulam.online
+npx.cmd wrangler secret put NEXT_PUBLIC_APP_URL   # https://book.mankulam.online
+npx.cmd wrangler secret put ADMIN_EMAIL
+npx.cmd wrangler secret put ADMIN_PASSWORD
+npx.cmd wrangler secret put SESSION_SECRET
+# Optional integrations, same variable names as the table above:
+# PAYU_KEY, PAYU_SALT, PAYU_ENV, PAYU_FALLBACK_EMAIL, PAYMENT_GATEWAY,
+# RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET,
+# WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_VERIFY_TOKEN, OWNER_WHATSAPP,
+# IG_ACCESS_TOKEN, IG_USER_ID, IG_VERIFY_TOKEN, META_APP_SECRET
+```
+
+`NEXT_PUBLIC_*` values are inlined at build time, so they must also be present in `.env`
+(or the shell) when you run the deploy command. `DATABASE_URL` is not used in production;
+the D1 binding replaces it.
+
+Deploy:
+
+```powershell
+npm.cmd run deploy
+```
+
+`wrangler.jsonc` already declares `book.mankulam.online` as a custom domain. Because the
+`mankulam.online` zone is on Cloudflare, the DNS record is created automatically on the
+first deploy.
+
+### Local development on D1
+
+`npm run dev` picks up the local D1 database through the OpenNext dev hook.
+
+```powershell
+Copy-Item .dev.vars.example .dev.vars   # then fill in values
+npm.cmd run cf:d1:migrate:local
+npm.cmd run cf:d1:seed:local
+npm.cmd run dev                        # http://localhost:3000
+npm.cmd run preview                    # production build in the Workers runtime
+```
+
+### Schema changes
+
+```powershell
+npx.cmd wrangler d1 migrations create mankulam-db add_something
+npx.cmd prisma migrate diff --from-local-d1 --to-schema-datamodel prisma/schema.prisma --script --output migrations\0002_add_something.sql
+npm.cmd run cf:d1:migrate:local
+npm.cmd run cf:d1:migrate:remote
+```
+
+### D1 backups
+
+```powershell
+npx.cmd wrangler d1 export mankulam-db --remote --output "mankulam-$(Get-Date -Format yyyy-MM-dd).sql"
+```
+
+Keep dated copies off the machine. To restore, import a backup into an empty database with
+`npx wrangler d1 execute mankulam-db --remote --file=<backup>.sql`.
+
+### D1 notes
+
+- D1 does not support interactive transactions. The app avoids Prisma transactions and relies on unique indexes for payment idempotency.
+- Rate limiting is per Worker isolate (in memory). It slows abuse but is not a global quota.
+- `prisma/seed.sql` is generated from `prisma/seed-data.ts` by `npx tsx scripts/generate-seed-sql.ts`, so the SQLite seeder and the D1 seeder stay identical.
 
 ---
 
@@ -399,10 +497,16 @@ src/
   lib/                      auth, db, bot, meta, payu, razorpay, payment-gateway, money, dates, validation, site config
 prisma/
   schema.prisma             data model
-  seed.ts                   sample experiences + guides
+  seed-data.ts              sample experiences + guides (shared source)
+  seed.ts                   SQLite seeder
+  seed.sql                  generated D1 seeder
   dev.db                    local SQLite database (ignored by git)
+migrations/                 D1 migrations (generated with prisma migrate diff)
+wrangler.jsonc              Cloudflare Workers + D1 configuration
+open-next.config.ts         OpenNext Cloudflare adapter configuration
 public/images/              optimised photos + credits
 scripts/compress-images.mjs image optimisation helper
+scripts/generate-seed-sql.ts regenerates prisma/seed.sql from seed-data.ts
 Dockerfile docker-compose.yml docker-entrypoint.sh
 ```
 

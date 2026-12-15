@@ -1,0 +1,34 @@
+# Local-only values for `wrangler dev` / `opennextjs-cloudflare preview`.
+# Copy this file to `.dev.vars` and fill in the values.
+# Do not commit `.dev.vars`.
+
+APP_URL="http://localhost:3000"
+NEXT_PUBLIC_APP_URL="http://localhost:3000"
+
+ADMIN_EMAIL="owner@mankulam.online"
+ADMIN_PASSWORD="change-this-to-a-strong-password"
+SESSION_SECRET="replace-with-a-random-64-character-string"
+
+NEXT_PUBLIC_BUSINESS_PHONE="+919497178403"
+NEXT_PUBLIC_WHATSAPP_NUMBER="919497178403"
+NEXT_PUBLIC_BUSINESS_EMAIL="hello@mankulam.online"
+NEXT_PUBLIC_BUSINESS_ADDRESS="Mankulam, Munnar, Idukki, Kerala 685565"
+NEXT_PUBLIC_ADVANCE_PERCENT="20"
+
+PAYU_KEY=""
+PAYU_SALT=""
+PAYU_ENV="test"
+PAYU_FALLBACK_EMAIL="hello@mankulam.online"
+PAYMENT_GATEWAY=""
+
+WHATSAPP_TOKEN=""
+WHATSAPP_PHONE_NUMBER_ID=""
+WHATSAPP_VERIFY_TOKEN="mankulam-whatsapp-verify"
+OWNER_WHATSAPP="919497178403"
+
+IG_ACCESS_TOKEN=""
+IG_USER_ID=""
+IG_VERIFY_TOKEN="mankulam-instagram-verify"
+META_APP_SECRET=""
+IG_COMMENT_AUTOREPLY="true"
+META_GRAPH_VERSION="v23.0"

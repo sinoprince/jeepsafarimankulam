@@ -1,11 +1,14 @@
 # Keep the Docker build context small and free of local secrets/data.
 node_modules
 .next
+.open-next
+.wrangler
 .git
 .gitignore
 .env
 .env.*
 !.env.example
+.dev.vars
 prisma/*.db
 prisma/*.db-journal
 data

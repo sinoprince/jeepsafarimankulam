@@ -98,6 +98,8 @@ model Payment {
   createdAt DateTime @default(now())
 
   @@index([bookingId])
+  @@unique([provider, orderId])
+  @@unique([provider, paymentId])
 }
 
 model Lead {

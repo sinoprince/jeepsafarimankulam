@@ -34,7 +34,13 @@ export function clientIp(req: Request): string {
 }
 
 // Keep the in-memory map from growing forever in long-running processes.
-if (typeof setInterval !== "undefined") {
+// Cloudflare Workers have no persistent process (and no timers outside a
+// request), so the sweep only runs on a real Node.js server.
+const isCloudflareWorker =
+  typeof navigator !== "undefined" &&
+  navigator.userAgent === "Cloudflare-Workers";
+
+if (!isCloudflareWorker && typeof setInterval !== "undefined") {
   const timer = setInterval(() => {
     const now = Date.now();
     for (const [key, bucket] of buckets) {

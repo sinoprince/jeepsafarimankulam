@@ -5,8 +5,14 @@ node_modules/
 
 # next.js
 /.next/
+/.open-next/
 /out/
 next-env.d.ts
+cloudflare-env.d.ts
+
+# cloudflare local state
+.wrangler/
+.dev.vars
 
 # production
 /build

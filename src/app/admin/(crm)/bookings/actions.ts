@@ -126,73 +126,76 @@ export async function recordPayment(formData: FormData): Promise<void> {
     .reduce((sum, p) => sum + p.amount, 0);
 
   if (intent === "refund") {
-    await prisma.$transaction([
-      prisma.booking.update({
-        where: { id },
-        data: { paymentStatus: "refunded" },
-      }),
-      prisma.payment.updateMany({
-        where: { bookingId: id, status: "paid" },
-        data: { status: "refunded" },
-      }),
-    ]);
+    await prisma.booking.update({
+      where: { id },
+      data: { paymentStatus: "refunded" },
+    });
+    await prisma.payment.updateMany({
+      where: { bookingId: id, status: "paid" },
+      data: { status: "refunded" },
+    });
     refreshBooking(id);
     return;
   }
 
   if (intent === "advance") {
-    const amount = booking.amountDue > 0 ? booking.amountDue : advanceAmount(booking.amount, site.advancePercent);
-    await prisma.$transaction([
-      prisma.booking.update({
-        where: { id },
-        data: {
-          paymentStatus: booking.payOption === "full" ? "paid" : "advance_paid",
-          status: booking.status === "pending" ? "confirmed" : booking.status,
-        },
-      }),
-      prisma.payment.create({
-        data: {
-          bookingId: id,
-          provider: "manual",
-          amount,
-          status: "paid",
-        },
-      }),
-      prisma.lead.updateMany({
-        where: { notes: { contains: booking.ref }, stage: { not: "won" } },
-        data: { stage: "won", value: booking.amount },
-      }),
-    ]);
+    const amount =
+      booking.amountDue > 0
+        ? booking.amountDue
+        : advanceAmount(booking.amount, site.advancePercent);
+    const orderId = `manual-${id}-advance`;
+    await prisma.booking.update({
+      where: { id },
+      data: {
+        paymentStatus: booking.payOption === "full" ? "paid" : "advance_paid",
+        status: booking.status === "pending" ? "confirmed" : booking.status,
+      },
+    });
+    await prisma.payment.upsert({
+      where: { provider_orderId: { provider: "manual", orderId } },
+      update: { bookingId: id, amount, status: "paid" },
+      create: {
+        bookingId: id,
+        provider: "manual",
+        orderId,
+        amount,
+        status: "paid",
+      },
+    });
+    await prisma.lead.updateMany({
+      where: { notes: { contains: booking.ref }, stage: { not: "won" } },
+      data: { stage: "won", value: booking.amount },
+    });
     refreshBooking(id);
     return;
   }
 
   // Full payment: record whatever is still outstanding in the ledger.
   const outstanding = Math.max(0, booking.amount - alreadyPaid);
-  await prisma.$transaction([
-    prisma.booking.update({
-      where: { id },
-      data: {
-        paymentStatus: "paid",
-        status: booking.status === "pending" ? "confirmed" : booking.status,
+  const orderId = `manual-${id}-full`;
+  await prisma.booking.update({
+    where: { id },
+    data: {
+      paymentStatus: "paid",
+      status: booking.status === "pending" ? "confirmed" : booking.status,
+    },
+  });
+  if (outstanding > 0) {
+    await prisma.payment.upsert({
+      where: { provider_orderId: { provider: "manual", orderId } },
+      update: { bookingId: id, amount: outstanding, status: "paid" },
+      create: {
+        bookingId: id,
+        provider: "manual",
+        orderId,
+        amount: outstanding,
+        status: "paid",
       },
-    }),
-    ...(outstanding > 0
-      ? [
-          prisma.payment.create({
-            data: {
-              bookingId: id,
-              provider: "manual",
-              amount: outstanding,
-              status: "paid",
-            },
-          }),
-        ]
-      : []),
-    prisma.lead.updateMany({
-      where: { notes: { contains: booking.ref }, stage: { not: "won" } },
-      data: { stage: "won", value: booking.amount },
-    }),
-  ]);
+    });
+  }
+  await prisma.lead.updateMany({
+    where: { notes: { contains: booking.ref }, stage: { not: "won" } },
+    data: { stage: "won", value: booking.amount },
+  });
   refreshBooking(id);
 }

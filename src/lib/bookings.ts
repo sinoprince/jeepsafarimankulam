@@ -3,6 +3,15 @@ import { notifyOwner } from "@/lib/meta";
 import { formatINR } from "@/lib/money";
 import { site } from "@/lib/site";
 
+function isUniqueConstraintError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    (error as { code?: string }).code === "P2002"
+  );
+}
+
 /**
  * Mark a booking as paid and keep the CRM in sync.
  * Idempotent: safe to call from both the browser confirmation and the webhook.
@@ -58,43 +67,37 @@ export async function markBookingPaid(input: {
       ? "advance_paid"
       : "paid";
 
-  await prisma.$transaction(async (tx) => {
-    await tx.booking.update({
-      where: { id: booking.id },
-      data: {
-        paymentStatus: nextPaymentStatus,
-        status: booking.status === "pending" ? "confirmed" : booking.status,
-        ...(provider === "razorpay"
-          ? {
-              razorpayPaymentId: input.paymentId,
-              ...(input.orderId ? { razorpayOrderId: input.orderId } : {}),
-            }
-          : {}),
-      },
-    });
+  await prisma.booking.update({
+    where: { id: booking.id },
+    data: {
+      paymentStatus: nextPaymentStatus,
+      status: booking.status === "pending" ? "confirmed" : booking.status,
+      ...(provider === "razorpay"
+        ? {
+            razorpayPaymentId: input.paymentId,
+            ...(input.orderId ? { razorpayOrderId: input.orderId } : {}),
+          }
+        : {}),
+    },
+  });
 
-    const existing = await tx.payment.findFirst({
-      where: {
-        bookingId: booking.id,
-        provider,
-        OR: [
-          ...(input.orderId ? [{ orderId: input.orderId }] : []),
-          { paymentId: input.paymentId },
-        ],
-      },
-    });
+  // D1 does not support Prisma interactive transactions. The unique indexes on
+  // Payment (provider + orderId / paymentId) keep duplicate callbacks from
+  // creating duplicate ledger rows.
+  const paymentData = {
+    status: "paid",
+    paymentId: input.paymentId,
+    amount: input.amount ?? booking.amountDue,
+  };
 
-    if (existing) {
-      await tx.payment.update({
-        where: { id: existing.id },
-        data: {
-          status: "paid",
-          paymentId: input.paymentId,
-          amount: input.amount ?? booking.amountDue,
-        },
-      });
-    } else {
-      await tx.payment.create({
+  if (existingPayment) {
+    await prisma.payment.update({
+      where: { id: existingPayment.id },
+      data: paymentData,
+    });
+  } else {
+    try {
+      await prisma.payment.create({
         data: {
           bookingId: booking.id,
           provider,
@@ -106,12 +109,28 @@ export async function markBookingPaid(input: {
           status: "paid",
         },
       });
+    } catch (error) {
+      if (!isUniqueConstraintError(error)) throw error;
+      const conflict = await prisma.payment.findFirst({
+        where: {
+          provider,
+          OR: [
+            ...(input.orderId ? [{ orderId: input.orderId }] : []),
+            { paymentId: input.paymentId },
+          ],
+        },
+      });
+      if (!conflict) throw error;
+      await prisma.payment.update({
+        where: { id: conflict.id },
+        data: paymentData,
+      });
     }
+  }
 
-    await tx.lead.updateMany({
-      where: { notes: { contains: booking.ref }, stage: { not: "won" } },
-      data: { stage: "won", value: booking.amount },
-    });
+  await prisma.lead.updateMany({
+    where: { notes: { contains: booking.ref }, stage: { not: "won" } },
+    data: { stage: "won", value: booking.amount },
   });
 
   if (!alreadyFullyPaid && !alreadyRecorded) {
