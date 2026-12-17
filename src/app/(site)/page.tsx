@@ -20,6 +20,7 @@ import { categoryMeta, site, waLink } from "@/lib/site";
 import { PackageCard } from "@/components/site/PackageCard";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { FaqList, type FaqItem } from "@/components/site/FaqList";
+import { FeedbackCard } from "@/components/site/FeedbackCard";
 
 export const metadata = {
   title: "Jeep Safari & Tour Packages in Munnar",
@@ -79,29 +80,8 @@ const steps = [
   },
 ];
 
-const guestStories = [
-  {
-    quote:
-      "The 4am start was worth every minute. Our driver stopped for chai twice and knew exactly where to stand for the light. We've never seen anything like that sunrise.",
-    name: "Aparna & Vivek",
-    place: "Bengaluru",
-  },
-  {
-    quote:
-      "We travelled with two kids and a grandmother. Nothing felt rushed, and the waterfall was the highlight of our whole Kerala trip. The team thought of everything.",
-    name: "The Nair family",
-    place: "Kochi",
-  },
-  {
-    quote:
-      "Our guide walked us through her village like we were old friends. Easily the most genuine afternoon of our holiday. We'll be back for the trek.",
-    name: "Daniel & Mara",
-    place: "Berlin",
-  },
-];
-
 export default async function HomePage() {
-  const [packages, guides] = await Promise.all([
+  const [packages, guides, feedback] = await Promise.all([
     prisma.package.findMany({
       where: { active: true },
       orderBy: [{ sortOrder: "asc" }, { title: "asc" }],
@@ -110,6 +90,12 @@ export default async function HomePage() {
       where: { active: true },
       orderBy: { experience: "desc" },
       take: 3,
+    }),
+    prisma.feedback.findMany({
+      where: { status: "approved" },
+      orderBy: { createdAt: "desc" },
+      take: 3,
+      include: { package: { select: { title: true, slug: true } } },
     }),
   ]);
 
@@ -561,45 +547,38 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Guest stories */}
+      {/* Guest feedback */}
       <section className="shell py-20 sm:py-24">
         <SectionHeading
-          eyebrow="Guest stories"
+          eyebrow="Guest feedback"
           title="Mornings people remember."
-          description="A few notes from travellers who came for the views and left with a new favourite place."
+          description="Real notes from travellers who came for the views and left with a new favourite place."
           action={
-            <div className="flex items-center gap-1.5 text-clay">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-current" />
-              ))}
-              <span className="ml-2 text-xs font-semibold text-moss">Guest favourite</span>
-            </div>
+            <Link href="/feedback" className="btn btn-outline px-4 py-2 text-xs">
+              Read &amp; share reviews <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           }
         />
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {guestStories.map((story) => (
-            <figure
-              key={story.name}
-              className="flex flex-col rounded-[1.5rem] border border-forest/10 bg-[#fffdf8]/80 p-6 sm:p-7"
-            >
-              <div className="flex gap-1 text-gold">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                ))}
-              </div>
-              <blockquote className="mt-5 flex-1 text-[0.9rem] leading-7 text-forest/80">
-                &ldquo;{story.quote}&rdquo;
-              </blockquote>
-              <figcaption className="mt-6 border-t border-forest/10 pt-4">
-                <p className="text-sm font-semibold text-forest">{story.name}</p>
-                <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-moss">
-                  {story.place}
-                </p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        {feedback.length ? (
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {feedback.map((item) => (
+              <FeedbackCard key={item.id} item={item} />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-10 rounded-[1.5rem] border border-dashed border-forest/20 bg-white/40 p-10 text-center">
+            <Star className="mx-auto h-7 w-7 text-gold" />
+            <p className="mt-4 font-display text-2xl text-forest">Be the first to tell us.</p>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-moss">
+              We publish guest feedback here after a quick check. Share yours and help other
+              travellers plan their trip.
+            </p>
+            <Link href="/feedback" className="btn btn-primary mt-6">
+              Share your experience <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        )}
       </section>
 
       {/* FAQ */}

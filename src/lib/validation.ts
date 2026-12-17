@@ -68,6 +68,18 @@ export const leadInputSchema = z.object({
   channel: z.enum(["website", "whatsapp", "instagram", "phone", "walkin"]).optional(),
 });
 
+export const feedbackInputSchema = z.object({
+  name: z.string().trim().min(2, "Enter your name").max(80),
+  location: z.string().trim().max(80).optional().or(z.literal("")),
+  rating: z.coerce.number().int().min(1).max(5),
+  message: z
+    .string()
+    .trim()
+    .min(20, "Tell us a little more — at least 20 characters")
+    .max(1000),
+  packageSlug: z.string().trim().max(120).optional().or(z.literal("")),
+});
+
 export const loginSchema = z.object({
   email: z.string().trim().email(),
   password: z.string().min(1),

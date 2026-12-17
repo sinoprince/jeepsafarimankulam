@@ -18,6 +18,7 @@ import { categoryMeta, site, waLink } from "@/lib/site";
 import { parseStringArray, splitParagraphs } from "@/lib/content";
 import { BookingForm } from "@/components/forms/BookingForm";
 import { PackageCard } from "@/components/site/PackageCard";
+import { FeedbackCard } from "@/components/site/FeedbackCard";
 
 type Params = { slug: string };
 
@@ -46,7 +47,7 @@ export default async function ExperiencePage({ params }: { params: Promise<Param
   const pkg = await prisma.package.findUnique({ where: { slug } });
   if (!pkg || !pkg.active) notFound();
 
-  const [guides, allPackages, related] = await Promise.all([
+  const [guides, allPackages, related, reviews] = await Promise.all([
     prisma.guide.findMany({ where: { active: true }, orderBy: { experience: "desc" } }),
     prisma.package.findMany({
       where: { active: true },
@@ -56,6 +57,12 @@ export default async function ExperiencePage({ params }: { params: Promise<Param
       where: { active: true, category: pkg.category, NOT: { id: pkg.id } },
       orderBy: [{ sortOrder: "asc" }],
       take: 3,
+    }),
+    prisma.feedback.findMany({
+      where: { status: "approved", packageId: pkg.id },
+      orderBy: { createdAt: "desc" },
+      take: 3,
+      include: { package: { select: { title: true, slug: true } } },
     }),
   ]);
 
@@ -307,6 +314,30 @@ export default async function ExperiencePage({ params }: { params: Promise<Param
           </div>
         </aside>
       </section>
+
+      {reviews.length > 0 && (
+        <section className="shell py-14 sm:py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="eyebrow">Guest feedback</span>
+              <h2 className="mt-3 font-display text-[2.2rem] leading-none text-forest sm:text-[2.8rem]">
+                What guests said.
+              </h2>
+            </div>
+            <Link
+              href={`/feedback?trip=${pkg.slug}`}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:text-clay"
+            >
+              Share your experience <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {reviews.map((item) => (
+              <FeedbackCard key={item.id} item={item} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="border-t border-forest/10 bg-cream-deep/50">

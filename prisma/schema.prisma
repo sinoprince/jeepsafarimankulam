@@ -30,6 +30,7 @@ model Package {
   active         Boolean   @default(true)
   sortOrder      Int       @default(0)
   bookings       Booking[]
+  feedback       Feedback[]
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
@@ -159,6 +160,23 @@ model BotSession {
   updatedAt  DateTime @updatedAt
 
   @@unique([channel, externalId])
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  name      String
+  location  String?
+  rating    Int      @default(5)
+  message   String
+  packageId String?
+  package   Package? @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  status    String   @default("pending") // pending | approved | hidden
+  source    String   @default("website") // website | whatsapp | instagram
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@index([packageId])
 }
 
 model Setting {

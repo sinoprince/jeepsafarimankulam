@@ -50,6 +50,7 @@ export const navLinks = [
   { href: "/experiences", label: "Experiences" },
   { href: "/jeep-safari", label: "Jeep Safari" },
   { href: "/guides", label: "Guides" },
+  { href: "/feedback", label: "Reviews" },
   { href: "/about", label: "Our Story" },
   { href: "/contact", label: "Contact" },
 ];

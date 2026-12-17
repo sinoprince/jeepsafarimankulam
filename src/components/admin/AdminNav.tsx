@@ -13,6 +13,7 @@ import {
   MessagesSquare,
   Mountain,
   Settings,
+  Star,
   Users,
   X,
 } from "lucide-react";
@@ -22,6 +23,7 @@ export type AdminCounts = {
   newLeads: number;
   pendingBookings: number;
   humanInbox: number;
+  pendingFeedback: number;
 };
 
 const links = [
@@ -29,6 +31,7 @@ const links = [
   { href: "/admin/bookings", label: "Bookings", icon: CalendarDays, badge: "pendingBookings" },
   { href: "/admin/leads", label: "Leads", icon: Users, badge: "newLeads" },
   { href: "/admin/inbox", label: "Inbox", icon: MessagesSquare, badge: "humanInbox" },
+  { href: "/admin/feedback", label: "Feedback", icon: Star, badge: "pendingFeedback" },
   { href: "/admin/experiences", label: "Experiences", icon: Mountain, badge: null },
   { href: "/admin/guides", label: "Guides", icon: Compass, badge: null },
   { href: "/admin/settings", label: "Settings", icon: Settings, badge: null },

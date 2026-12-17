@@ -264,9 +264,16 @@ Login at `/admin/login`.
 | **Inbox** | WhatsApp + Instagram threads, full message history, reply as the owner (auto-pauses the bot), pause/resume the bot, handoff alerts |
 | **Experiences** | Create/edit/hide packages, pricing per person or per jeep, highlights/includes/excludes, image path, featured flag, sort order |
 | **Guides** | Add/edit guides, languages, experience, day rate, availability, delete or archive |
+| **Feedback** | Review guest reviews, approve to publish, hide/unpublish or delete, filter by status |
 | **Settings** | Integration status, copyable webhook URLs, go-live checklist, data counts |
 
 Every protected page and every server action independently calls `requireAdmin()`. Sessions are HMAC-signed, `httpOnly`, expire in 7 days, and login is rate-limited.
+
+### Guest feedback
+
+Guests submit reviews at `/feedback` (or from an experience page, with that trip preselected). Every submission is saved in the CRM first with status **pending** and the owner is notified. Only reviews the owner approves appear on the home page, `/feedback` and the matching experience page; hidden and pending reviews stay private. All four active packages can collect reviews, and each review is linked to its package so the CRM shows which trip it refers to. Package edits made in **Experiences** update the same D1 `Package` record the public site reads, so the site and CRM stay in sync automatically.
+
+The feedback table is created by `migrations/0002_feedback.sql`; apply it with `npm run cf:d1:migrate:local` (or `:remote` in production).
 
 ### Data safety
 
