@@ -472,7 +472,7 @@ Protected pages are under `/admin`; they are excluded from search engines and fr
 
 - **Guest stories on the homepage are sample marketing copy**, not verified reviews. Replace them with real, permissioned guest quotes before publishing, or label the section clearly as illustrative.
 - **Seeded guides are sample profiles.** Replace names, bios, languages, rates and photos with your real team, or hide them in **CRM → Guides**.
-- **Packages and prices are starting points.** Review every route, inclusion, exclusion and price in **CRM → Experiences**.
+- **The four packages come from the Mankulam & Munnar itinerary PDF.** Check tariffs (₹7,500 / ₹4,000), durations, meal timings and inclusions against what you actually deliver before publishing. The Malayalam section of the PDF repeats the same four trips in translation.
 - Photographs are from Wikimedia Commons under **CC BY-SA 4.0**; see `/credits` for photographers, licences and sources. Replace them with your own trip photos when you can.
 - Business hours, address, phone, email and the advance percentage come from `.env` / `src/lib/site.ts`. The Instagram link is hardcoded in `src/lib/site.ts`; update it if your handle differs.
 - Make sure `hello@mankulam.online` (or whichever address you set) actually receives mail. Publishing a dead address loses enquiries.

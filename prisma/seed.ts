@@ -5,6 +5,10 @@ const prisma = new PrismaClient();
 
 async function main() {
   console.log("Seeding experiences…");
+  // Only the four itineraries in the PDF are offered.
+  await prisma.package.deleteMany({
+    where: { slug: { notIn: packages.map((pkg) => pkg.slug) } },
+  });
   for (const pkg of packages) {
     const data = {
       ...pkg,
