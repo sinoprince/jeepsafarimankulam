@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
-    "build:cf": "npm run build && opennextjs-cloudflare build",
+    "build": "opennextjs-cloudflare build",
+    "build:cf": "npm run build",
     "build:next": "prisma generate && next build",
     "start": "next start",
     "lint": "next lint",

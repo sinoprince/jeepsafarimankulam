@@ -71,7 +71,9 @@ npm.cmd run start
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Development server with hot reload |
-| `npm run build` | Prisma generate + production build + typecheck |
+| `npm run build` | Full Cloudflare build: Next.js (`build:next`) + OpenNext worker into `.open-next/` — this is what the Cloudflare dashboard runs |
+| `npm run build:next` | Plain Next.js build only (Prisma generate + `next build`) |
+| `npm run build:cf` | Alias of `npm run build` |
 | `npm run start` | Serve the production build |
 | `npm run setup` | `prisma db push` + idempotent seed |
 | `npm run db:push` | Apply schema changes to SQLite |
