@@ -24,7 +24,7 @@
     {
       "binding": "DB",
       "database_name": "mankulam-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "36a00570-ffd7-43e7-aee2-0b4dac1cb459",
       "migrations_dir": "migrations"
     }
   ],
