@@ -57,7 +57,7 @@ export async function POST(req: Request) {
       input.travelDate ? `Date: ${input.travelDate}` : "",
       input.notes ? `"${input.notes.slice(0, 300)}"` : "",
       "",
-      `CRM: ${site.url}/admin/leads`,
+      `CRM: ${site.adminUrl}/admin/leads`,
     ]
       .filter(Boolean)
       .join("\n")

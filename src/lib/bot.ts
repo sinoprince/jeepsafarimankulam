@@ -268,7 +268,7 @@ async function createBookingFromSession(
       `${pkg.title}`,
       `${formatDateLong(data.travelDate)} · ${pax} guests · ${formatINR(amount)}`,
       "",
-      `Open CRM: ${site.url}/admin/bookings`,
+      `Open CRM: ${site.adminUrl}/admin/bookings`,
     ])
   );
 
@@ -492,7 +492,7 @@ async function route(ctx: {
         `${ctx.senderName || "Guest"} (${ctx.senderId})`,
         `Last message: ${raw.slice(0, 400)}`,
         "",
-        `Reply in CRM: ${site.url}/admin/inbox`,
+        `Reply in CRM: ${site.adminUrl}/admin/inbox`,
       ])
     );
     return {

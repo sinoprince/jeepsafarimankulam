@@ -1,6 +1,4 @@
-function safeAppUrl(): string {
-  const raw =
-    process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || "https://mankulam.online";
+function safeUrl(raw: string, fallback: string): string {
   // Secret values copied from a dashboard sometimes keep their surrounding
   // quotes. Strip them and fall back to a valid origin so metadata and links
   // never crash the whole site with "Invalid URL string".
@@ -8,7 +6,7 @@ function safeAppUrl(): string {
   try {
     return new URL(cleaned).origin;
   } catch {
-    return "https://mankulam.online";
+    return fallback;
   }
 }
 
@@ -17,7 +15,14 @@ export const site = {
   fullName: "Mankulam Jeep Safari & Tours",
   tagline: "Jeep safaris, guided tours & local guides in Munnar",
   domain: "mankulam.online",
-  url: safeAppUrl(),
+  url: safeUrl(
+    process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || "https://mankulam.online",
+    "https://mankulam.online"
+  ),
+  adminUrl: safeUrl(
+    process.env.ADMIN_URL || "https://admin.mankulam.online",
+    "https://admin.mankulam.online"
+  ),
   phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+919497178403",
   phoneDisplay: "+91 94971 78403",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919497178403",

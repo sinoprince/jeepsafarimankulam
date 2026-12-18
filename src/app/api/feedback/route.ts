@@ -65,7 +65,7 @@ export async function POST(req: Request) {
       pkg?.active ? `Experience: ${pkg.title}` : "General trip",
       `"${input.message.slice(0, 400)}"`,
       "",
-      `Approve it here: ${site.url}/admin/feedback`,
+      `Approve it here: ${site.adminUrl}/admin/feedback`,
     ].join("\n")
   );
 

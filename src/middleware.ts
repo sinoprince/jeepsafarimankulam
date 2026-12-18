@@ -1,16 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 
+const ADMIN_HOST = "admin.mankulam.online";
+
 /**
- * The CRM lives at /admin on the main Worker. When the same Worker is reached
- * through admin.mankulam.online, map the root (and any path) into the CRM so
- * the subdomain opens straight into the owner's desk.
+ * The CRM is served only from admin.mankulam.online. Other hosts (book.*, the
+ * workers.dev URL) are public site only: /admin there redirects to the CRM
+ * domain. On the admin host every non-asset path is rewritten into the CRM.
  */
 export function middleware(req: NextRequest) {
   const host = (req.headers.get("host") || "").toLowerCase();
-  if (!host.startsWith("admin.")) return NextResponse.next();
-
-  const url = req.nextUrl.clone();
-  const path = url.pathname;
+  const path = req.nextUrl.pathname;
 
   const isAsset =
     path.startsWith("/_next/") ||
@@ -21,10 +20,21 @@ export function middleware(req: NextRequest) {
     path === "/robots.txt" ||
     path === "/sitemap.xml";
 
-  if (isAsset || path.startsWith("/admin")) return NextResponse.next();
+  if (host.startsWith("admin.")) {
+    if (isAsset || path.startsWith("/admin")) return NextResponse.next();
+    const url = req.nextUrl.clone();
+    url.pathname = path === "/" ? "/admin" : `/admin${path}`;
+    return NextResponse.rewrite(url);
+  }
 
-  url.pathname = path === "/" ? "/admin" : `/admin${path === "/" ? "" : path}`;
-  return NextResponse.rewrite(url);
+  if (path === "/admin" || path.startsWith("/admin/")) {
+    const url = req.nextUrl.clone();
+    url.protocol = "https:";
+    url.host = ADMIN_HOST;
+    return NextResponse.redirect(url, 307);
+  }
+
+  return NextResponse.next();
 }
 
 export const config = {

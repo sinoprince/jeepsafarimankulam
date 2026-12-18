@@ -135,7 +135,7 @@ export async function markBookingPaid(input: {
 
   if (!alreadyFullyPaid && !alreadyRecorded) {
     await notifyOwner(
-      `💰 Payment received\n\n${booking.ref} · ${formatINR(input.amount ?? booking.amountDue)}\n${booking.name} · ${booking.phone}\n${booking.paymentStatus === "unpaid" ? "Advance" : "Balance"} for ${formatINR(booking.amount)}\n\nCRM: ${site.url}/admin/bookings`
+      `💰 Payment received\n\n${booking.ref} · ${formatINR(input.amount ?? booking.amountDue)}\n${booking.name} · ${booking.phone}\n${booking.paymentStatus === "unpaid" ? "Advance" : "Balance"} for ${formatINR(booking.amount)}\n\nCRM: ${site.adminUrl}/admin/bookings`
     );
   }
 
