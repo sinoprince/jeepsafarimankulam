@@ -34,7 +34,8 @@ export async function replyToConversation(
   }
 
   const viaWebBot =
-    conversation.channel === "whatsapp" && process.env.BOT_DELIVERY === "true";
+    ["whatsapp", "instagram"].includes(conversation.channel) &&
+    process.env.BOT_DELIVERY === "true";
 
   if (viaWebBot) {
     // The WhatsApp Web service polls for these and sends them from the phone.

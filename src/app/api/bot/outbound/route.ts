@@ -20,9 +20,12 @@ export async function GET(req: Request) {
   return NextResponse.json({
     ok: true,
     messages: rows
-      .filter((row) => row.conversation.channel === "whatsapp")
+      .filter((row) =>
+        ["whatsapp", "instagram"].includes(row.conversation.channel)
+      )
       .map((row) => ({
         id: row.id,
+        channel: row.conversation.channel,
         to: row.conversation.externalId,
         body: row.body,
       })),

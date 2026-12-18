@@ -16,6 +16,7 @@ export async function POST(req: Request) {
   }
 
   const body = (await req.json().catch(() => null)) as {
+    channel?: "whatsapp" | "instagram";
     senderId?: string;
     senderName?: string;
     text?: string;
@@ -29,7 +30,7 @@ export async function POST(req: Request) {
   // The external service delivers the replies itself.
   const messages = await handleInbound(
     {
-      channel: "whatsapp",
+      channel: body.channel === "instagram" ? "instagram" : "whatsapp",
       senderId: body.senderId.slice(0, 100),
       senderName: body.senderName?.slice(0, 100),
       text: body.text,

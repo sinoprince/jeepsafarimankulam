@@ -4,6 +4,7 @@ import makeWASocket, {
   useMultiFileAuthState,
 } from "@whiskeysockets/baileys";
 import qrcode from "qrcode-terminal";
+import QRCode from "qrcode";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -48,6 +49,17 @@ async function api(pathname, options = {}) {
   return res.json();
 }
 
+async function postStatus(body) {
+  try {
+    await api("/api/bot/status", {
+      method: "POST",
+      body: JSON.stringify(body),
+    });
+  } catch (error) {
+    console.error("Status update failed:", error.message);
+  }
+}
+
 async function sendText(sock, jid, text) {
   await sock.sendMessage(jid, { text });
   await new Promise((r) => setTimeout(r, MIN_GAP_MS));
@@ -72,11 +84,17 @@ async function start() {
 
   sock.ev.on("creds.update", saveCreds);
 
-  sock.ev.on("connection.update", (update) => {
+  sock.ev.on("connection.update", async (update) => {
     const { connection, lastDisconnect, qr } = update;
     if (qr) {
       console.log("Scan this QR with WhatsApp → Linked devices:");
       qrcode.generate(qr, { small: true });
+      try {
+        const dataUrl = await QRCode.toDataURL(qr, { width: 512, margin: 2 });
+        await postStatus({ status: "connecting", qr: dataUrl });
+      } catch (error) {
+        console.error("Could not publish QR:", error.message);
+      }
     }
     if (connection === "close") {
       const loggedOut =
@@ -85,9 +103,20 @@ async function start() {
         fs.rmSync(AUTH_DIR, { recursive: true, force: true });
         console.log("Logged out — session cleared. Restarting for a new QR.");
       }
+      await postStatus({
+        status: loggedOut ? "logged_out" : "disconnected",
+        qr: null,
+      });
       setTimeout(start, loggedOut ? 1000 : 5000);
     }
-    if (connection === "open") console.log("WhatsApp connected.");
+    if (connection === "open") {
+      console.log("WhatsApp connected.");
+      await postStatus({
+        status: "connected",
+        qr: null,
+        phone: sock.user?.id || null,
+      });
+    }
   });
 
   sock.ev.on("messages.upsert", async ({ messages }) => {
