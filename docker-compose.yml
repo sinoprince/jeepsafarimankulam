@@ -32,7 +32,7 @@ services:
     env_file:
       - .env
     environment:
-      BOT_API_URL: "http://app:3000"
+      BOT_API_URL: "${BOT_API_URL:-http://app:3000}"
       BOT_API_KEY: "${BOT_API_KEY}"
     volumes:
       - bot-auth:/auth
