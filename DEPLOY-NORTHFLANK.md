@@ -440,3 +440,49 @@ server-only values only need a restart.
 - [ ] One small live payment is verified and refunded.
 - [ ] A backup of `/data/mankulam.db` exists outside Northflank.
 - [ ] The old `https://mankulam.online` still serves the original static site.
+
+---
+
+## 13. WhatsApp & Instagram bots (24/7)
+
+The web/QR bots cannot run on Cloudflare Workers — they need a persistent Node
+process. If they run on a laptop they stop whenever it sleeps or powers off.
+Create two more Northflank services in the same project:
+
+### 13.1 WhatsApp Web bot
+
+1. **New Service → From repository** → same GitHub repo and branch.
+2. Build:
+   - Dockerfile path: `bot/Dockerfile`
+   - Build context: `bot/`
+   - No ports to expose.
+3. Environment:
+   - `BOT_API_URL` = `https://book.mankulam.online`
+   - `BOT_API_KEY` = the same value set as the Worker secret (from your local `.env`)
+   - `AUTH_DIR` = `/auth`
+4. Add a persistent volume mounted at `/auth` so the linked WhatsApp session
+   survives restarts. Without it you must scan the QR after every deploy.
+5. Use at least `nf-compute-20`; `nf-compute-50` is safer.
+
+After it starts, open **CRM → Channels** at
+`https://admin.mankulam.online/channels`. The QR appears there automatically.
+Scan it with WhatsApp → Settings → Linked devices → Link a device.
+
+### 13.2 Instagram Web bot
+
+1. **New Service → From repository** → same repo/branch.
+2. Build:
+   - Dockerfile path: `bot-instagram/Dockerfile`
+   - Build context: `bot-instagram/`
+   - No ports to expose.
+3. Environment:
+   - `BOT_API_URL` = `https://book.mankulam.online`
+   - `BOT_API_KEY` = same key as above
+4. It needs more memory because it runs Chromium — use `nf-compute-50` or larger.
+5. Before it can work, paste exported Instagram cookies in
+   **CRM → Channels → Instagram Web** and click **Save cookies**.
+
+The bots talk to the live Worker over the Bearer-key API, so they do not need
+access to the app's SQLite file or D1. All conversations still live in the
+shared CRM. Both bots are unofficial automation and can be restricted by Meta;
+use dedicated numbers/accounts and re-export Instagram cookies when they expire.
