@@ -1,9 +1,23 @@
+function safeAppUrl(): string {
+  const raw =
+    process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || "https://mankulam.online";
+  // Secret values copied from a dashboard sometimes keep their surrounding
+  // quotes. Strip them and fall back to a valid origin so metadata and links
+  // never crash the whole site with "Invalid URL string".
+  const cleaned = raw.trim().replace(/^["']+|["']+$/g, "");
+  try {
+    return new URL(cleaned).origin;
+  } catch {
+    return "https://mankulam.online";
+  }
+}
+
 export const site = {
   name: "Mankulam",
   fullName: "Mankulam Jeep Safari & Tours",
   tagline: "Jeep safaris, guided tours & local guides in Munnar",
   domain: "mankulam.online",
-  url: process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || "https://mankulam.online",
+  url: safeAppUrl(),
   phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+919497178403",
   phoneDisplay: "+91 94971 78403",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919497178403",
