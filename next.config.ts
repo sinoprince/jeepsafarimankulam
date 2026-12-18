@@ -18,6 +18,12 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      {
+        // Server Action IDs change on every deploy. Stale cached admin HTML
+        // then calls an action that no longer exists.
+        source: "/admin/:path*",
+        headers: [{ key: "Cache-Control", value: "no-store, max-age=0" }],
+      },
     ];
   },
 };
