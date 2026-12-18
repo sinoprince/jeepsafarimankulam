@@ -24,6 +24,13 @@ export default async function AdminChannelsPage({
 
   const waStatus = value.wa_status || "disconnected";
   const igStatus = value.ig_status || "not_configured";
+  const updated = value.wa_updated_at
+    ? new Date(
+        /^\d+$/.test(value.wa_updated_at)
+          ? Number(value.wa_updated_at)
+          : value.wa_updated_at
+      )
+    : null;
 
   return (
     <>
@@ -80,9 +87,9 @@ export default async function AdminChannelsPage({
               <code className="mt-1 block break-all">docker compose up -d --build bot</code>
               <code className="mt-1 block break-all">docker logs -f mankulam-bot</code>
             </div>
-            {value.wa_updated_at && (
+            {updated && !Number.isNaN(updated.getTime()) && (
               <p className="text-[10px] text-moss">
-                Last update: {new Date(value.wa_updated_at).toLocaleString("en-IN")}
+                Last update: {updated.toLocaleString("en-IN")}
               </p>
             )}
           </div>
