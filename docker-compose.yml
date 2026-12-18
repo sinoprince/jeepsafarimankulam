@@ -25,5 +25,20 @@ services:
       retries: 3
       start_period: 30s
 
+  bot:
+    build: ./bot
+    container_name: mankulam-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      BOT_API_URL: "http://app:3000"
+      BOT_API_KEY: "${BOT_API_KEY}"
+    volumes:
+      - bot-auth:/auth
+    depends_on:
+      - app
+
 volumes:
   mankulam-data:
+  bot-auth:

@@ -33,31 +33,50 @@ export async function replyToConversation(
     return { error: "This channel cannot receive replies." };
   }
 
-  const sent = await sendChannelMessage(
-    conversation.channel,
-    conversation.externalId,
-    parsed.data.body
-  );
+  const viaWebBot =
+    conversation.channel === "whatsapp" && process.env.BOT_DELIVERY === "true";
 
-  if (!sent.ok) {
-    return {
-      error:
-        "The message could not be delivered. Check the Meta access token and try again, or reply from the phone directly.",
-    };
+  if (viaWebBot) {
+    // The WhatsApp Web service polls for these and sends them from the phone.
+    await prisma.message.create({
+      data: {
+        conversationId: conversation.id,
+        direction: "out",
+        body: parsed.data.body,
+        meta: JSON.stringify({
+          channel: conversation.channel,
+          by: "owner",
+          delivery: "pending",
+        }),
+      },
+    });
+  } else {
+    const sent = await sendChannelMessage(
+      conversation.channel,
+      conversation.externalId,
+      parsed.data.body
+    );
+
+    if (!sent.ok) {
+      return {
+        error:
+          "The message could not be delivered. Check the Meta access token and try again, or reply from the phone directly.",
+      };
+    }
+
+    await prisma.message.create({
+      data: {
+        conversationId: conversation.id,
+        direction: "out",
+        body: parsed.data.body,
+        meta: JSON.stringify({
+          channel: conversation.channel,
+          dev: sent.dev || false,
+          by: "owner",
+        }),
+      },
+    });
   }
-
-  await prisma.message.create({
-    data: {
-      conversationId: conversation.id,
-      direction: "out",
-      body: parsed.data.body,
-      meta: JSON.stringify({
-        channel: conversation.channel,
-        dev: sent.dev || false,
-        by: "owner",
-      }),
-    },
-  });
   await prisma.conversation.update({
     where: { id: conversation.id },
     data: {
@@ -70,7 +89,7 @@ export async function replyToConversation(
   revalidatePath("/admin/inbox");
   revalidatePath(`/admin/inbox/${conversation.id}`);
   revalidatePath("/admin");
-  return { ok: true, dev: sent.dev };
+  return { ok: true, dev: !viaWebBot };
 }
 
 export async function setBotPaused(formData: FormData): Promise<void> {

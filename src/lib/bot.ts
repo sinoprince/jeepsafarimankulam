@@ -9,6 +9,7 @@ import {
   priceLabel,
 } from "@/lib/money";
 import { site } from "@/lib/site";
+import { getBotFlow } from "@/lib/flows";
 import { normalizePhone } from "@/lib/validation";
 
 export type BotChannel = "whatsapp" | "instagram" | "website";
@@ -156,7 +157,7 @@ async function startBooking(data: SessionData): Promise<BotResult> {
   return {
     messages: [
       lines([
-        "Let's plan your trip. 🌄",
+        (await getBotFlow()).bookingIntro,
         "",
         "Which experience would you like?",
         "",
@@ -285,6 +286,7 @@ async function route(ctx: {
   const raw = ctx.text.trim();
   const text = raw.toLowerCase();
   const data = { ...ctx.data };
+  const flow = await getBotFlow();
 
   if (/^(menu|start|home|cancel|reset|0)$/i.test(text)) {
     return { messages: [MENU], state: "main", data: {} };
@@ -344,7 +346,9 @@ async function route(ctx: {
       };
     }
     return {
-      messages: [`Lovely — ${formatDateLong(parsed)}. How many people in total (including children)?`],
+      messages: [
+        `Lovely — ${formatDateLong(parsed)}. ${flow.paxPrompt}`,
+      ],
       state: "book_pax",
       data: { ...data, travelDate: parsed },
     };
@@ -360,7 +364,7 @@ async function route(ctx: {
       };
     }
     return {
-      messages: ["Perfect. What name should we put on the booking?"],
+      messages: [flow.namePrompt],
       state: "book_name",
       data: { ...data, pax },
     };
@@ -382,9 +386,7 @@ async function route(ctx: {
       return createBookingFromSession(ctx, { ...data, name, phone });
     }
     return {
-      messages: [
-        "Thank you. What's the best mobile number to reach you on? (10-digit Indian number)",
-      ],
+      messages: [flow.phonePrompt],
       state: "book_phone",
       data: { ...data, name },
     };
@@ -496,8 +498,8 @@ async function route(ctx: {
     return {
       messages: [
         lines([
-          "Of course — I've let our team know. 🙏",
-          `Someone will reply here shortly. For anything urgent, call or WhatsApp ${site.phoneDisplay}.`,
+          flow.humanReply,
+          `For anything urgent, call or WhatsApp ${site.phoneDisplay}.`,
           "",
           `Meanwhile you can browse ${site.url}/experiences`,
         ]),
@@ -537,7 +539,7 @@ async function route(ctx: {
   }
 
   if (matches(text, ["hi", "hello", "hey", "namaskaram", "namaste", "vanakkam"])) {
-    return { messages: [MENU], state: "main", data };
+    return { messages: [flow.greeting], state: "main", data };
   }
 
   if (matches(text, ["thanks", "thank", "ok", "okay", "great", "nice"])) {
@@ -549,23 +551,31 @@ async function route(ctx: {
   }
 
   return {
-    messages: [
-      "I can help with jeep safaris, guided tours, local guides, bookings and payments.\n\n" + MENU,
-    ],
+    messages: [`${flow.fallback}\n\n${flow.greeting}`],
     state: "main",
     data,
   };
 }
 
-export async function handleInbound(input: InboundMessage): Promise<void> {
+/** Delivery is injectable so the WhatsApp Web service can send its own replies. */
+export type MessageSender = (
+  channel: BotChannel,
+  to: string,
+  body: string
+) => Promise<{ ok: boolean; dev?: boolean }>;
+
+export async function handleInbound(
+  input: InboundMessage,
+  send: MessageSender = sendChannelMessage
+): Promise<string[]> {
   const text = (input.text || "").trim().slice(0, 2000);
-  if (!text) return;
+  if (!text) return [];
 
   if (input.externalId) {
     const duplicate = await prisma.message.findUnique({
       where: { externalId: input.externalId },
     });
-    if (duplicate) return;
+    if (duplicate) return [];
   }
 
   const conversation = await prisma.conversation.upsert({
@@ -602,10 +612,10 @@ export async function handleInbound(input: InboundMessage): Promise<void> {
   } catch (error) {
     // Unique constraint on externalId — this is a provider retry.
     console.warn("[bot] duplicate inbound ignored", String(error).slice(0, 200));
-    return;
+    return [];
   }
 
-  if (conversation.botPaused) return;
+  if (conversation.botPaused) return [];
 
   const session = await prisma.botSession.upsert({
     where: {
@@ -636,11 +646,13 @@ export async function handleInbound(input: InboundMessage): Promise<void> {
     };
   }
 
+  const delivered: string[] = [];
   let lastSent = "";
   for (const message of result.messages) {
-    const sent = await sendChannelMessage(input.channel, input.senderId, message);
+    const sent = await send(input.channel, input.senderId, message);
     if (sent.ok) {
       lastSent = message;
+      delivered.push(message);
       await prisma.message.create({
         data: {
           conversationId: conversation.id,
@@ -676,4 +688,6 @@ export async function handleInbound(input: InboundMessage): Promise<void> {
       data: { lastMessagePreview: lastSent.slice(0, 160), lastMessageAt: new Date() },
     });
   }
+
+  return delivered;
 }
