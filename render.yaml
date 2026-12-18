@@ -1,0 +1,49 @@
+# Render Blueprint for the always-on WhatsApp Web and Instagram Web bots.
+# The main website/CRM is deployed on Cloudflare Workers; these two services
+# only talk to it over BOT_API_URL with BOT_API_KEY.
+services:
+  - type: worker
+    name: mankulam-whatsapp-bot
+    runtime: docker
+    repo: https://github.com/sinoprince/jeepsafarimankulam.git
+    branch: main
+    region: singapore
+    plan: 0.5c-512mb
+    dockerfilePath: ./bot/Dockerfile
+    dockerContext: ./bot
+    envVars:
+      - key: BOT_API_URL
+        value: https://book.mankulam.online
+      - key: BOT_API_KEY
+        sync: false
+      - key: AUTH_DIR
+        value: /auth
+      - key: BOT_PER_JID_PER_MIN
+        value: "12"
+      - key: BOT_GLOBAL_PER_MIN
+        value: "60"
+      - key: BOT_MIN_GAP_MS
+        value: "1500"
+    disk:
+      name: whatsapp-auth
+      mountPath: /auth
+      sizeGB: 1
+
+  - type: worker
+    name: mankulam-instagram-bot
+    runtime: docker
+    repo: https://github.com/sinoprince/jeepsafarimankulam.git
+    branch: main
+    region: singapore
+    plan: 1c-2g
+    dockerfilePath: ./bot-instagram/Dockerfile
+    dockerContext: ./bot-instagram
+    envVars:
+      - key: BOT_API_URL
+        value: https://book.mankulam.online
+      - key: BOT_API_KEY
+        sync: false
+      - key: IG_POLL_MS
+        value: "20000"
+      - key: BOT_MIN_GAP_MS
+        value: "1500"
