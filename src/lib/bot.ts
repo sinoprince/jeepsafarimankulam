@@ -135,22 +135,13 @@ async function toursMenu(): Promise<string> {
 }
 
 async function guideMenu(): Promise<string> {
-  const guides = await prisma.guide.findMany({
-    where: { active: true },
-    orderBy: { experience: "desc" },
-    take: 4,
-  });
   return lines([
     "Local guides 🧭",
-    "English, Malayalam & Tamil speaking guides who grew up around Munnar.",
+    "English, Malayalam, Tamil & Hindi speaking guides who grew up around Munnar.",
     "",
-    ...guides.map(
-      (g) =>
-        `• ${g.name} — ${g.experience} yrs · ${g.languages.split(",")[0]?.trim()} · ${formatINR(g.ratePerDay)}/day`
-    ),
+    "Tell us which language you need and we'll match you with a guide. The day rate is added to your booking.",
     "",
-    "We can add a guide to any jeep safari or tour. Tell us your dates and we'll match you.",
-    `More: ${site.url}/guides`,
+    `Book here: ${site.url}/book`,
   ]);
 }
 

@@ -60,8 +60,8 @@ export default async function AdminLoginPage() {
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to website
           </Link>
-          <p className="mt-6 font-display text-[1.9rem] leading-none text-forest lg:mt-0">
-            Mankulam
+          <p className="mt-6 font-display text-[1.6rem] leading-tight text-forest lg:mt-0">
+            {site.fullName}
           </p>
           <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.24em] text-clay">
             Owner&apos;s desk

@@ -15,7 +15,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { prisma } from "@/lib/db";
-import { formatINR, priceLabel } from "@/lib/money";
+import { priceLabel } from "@/lib/money";
 import { categoryMeta, site, waLink } from "@/lib/site";
 import { PackageCard } from "@/components/site/PackageCard";
 import { SectionHeading } from "@/components/site/SectionHeading";
@@ -81,15 +81,10 @@ const steps = [
 ];
 
 export default async function HomePage() {
-  const [packages, guides, feedback] = await Promise.all([
+  const [packages, feedback] = await Promise.all([
     prisma.package.findMany({
       where: { active: true },
       orderBy: [{ sortOrder: "asc" }, { title: "asc" }],
-    }),
-    prisma.guide.findMany({
-      where: { active: true },
-      orderBy: { experience: "desc" },
-      take: 3,
     }),
     prisma.feedback.findMany({
       where: { status: "approved" },
@@ -417,40 +412,14 @@ export default async function HomePage() {
             The hills make more sense with someone who lives here.
           </h2>
           <p className="mt-5 max-w-xl text-sm leading-7 text-moss">
-            Add a local guide to any jeep safari or tour — or book them for a day of
-            your own. They speak English, Malayalam and Tamil, carry the permits, and
-            know which tea shop has the best banana fritters.
+            Add a local guide to any jeep safari or tour. Choose English, Malayalam,
+            Tamil or Hindi when you book — we&apos;ll match you with someone who knows
+            the trails and carries the permits.
           </p>
 
-          <div className="mt-8 space-y-3">
-            {guides.map((guide) => (
-              <div
-                key={guide.id}
-                className="flex items-center gap-4 rounded-2xl border border-forest/10 bg-[#fffdf8]/60 p-4"
-              >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sage/25 font-display text-lg text-forest">
-                  {guide.name.charAt(0)}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <p className="text-sm font-semibold text-forest">{guide.name}</p>
-                    <span className="text-[10px] uppercase tracking-[0.12em] text-moss">
-                      {guide.experience} yrs
-                    </span>
-                  </div>
-                  <p className="mt-0.5 truncate text-xs text-moss">{guide.languages}</p>
-                </div>
-                <span className="shrink-0 text-sm font-semibold text-forest">
-                  {formatINR(guide.ratePerDay)}
-                  <span className="text-[10px] font-normal text-moss">/day</span>
-                </span>
-              </div>
-            ))}
-          </div>
-
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/guides" className="btn btn-primary">
-              Meet our guides <ArrowRight className="h-4 w-4" />
+            <Link href="/book" className="btn btn-primary">
+              Add a guide to my trip <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href={waLink("Hi Mankulam! I'd like to add a local guide to my trip.")}

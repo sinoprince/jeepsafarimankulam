@@ -72,7 +72,8 @@ export function BookingForm({
       ? initialPackage
       : packages[0]?.slug || ""
   );
-  const [guideId, setGuideId] = useState("");
+  const [needGuide, setNeedGuide] = useState(false);
+  const [guideLanguage, setGuideLanguage] = useState("English");
   const [travelDate, setTravelDate] = useState(addDaysISO(7));
   const [slot, setSlot] = useState("Flexible");
   const [adults, setAdults] = useState(2);
@@ -89,7 +90,11 @@ export function BookingForm({
   const [result, setResult] = useState<Result | null>(null);
 
   const pkg = packages.find((p) => p.slug === packageSlug);
-  const guide = guides.find((g) => g.id === guideId);
+  // Guests choose a language, not a person. We assign a guide who speaks it.
+  const guide = needGuide
+    ? guides.find((g) => g.languages.toLowerCase().includes(guideLanguage.toLowerCase())) ||
+      guides[0]
+    : undefined;
 
   const total = useMemo(() => {
     if (!pkg) return 0;
@@ -148,7 +153,7 @@ export function BookingForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           packageSlug,
-          guideId,
+          guideId: guide?.id || "",
           name,
           phone,
           email,
@@ -158,7 +163,9 @@ export function BookingForm({
           children,
           jeeps,
           pickup,
-          notes,
+          notes: needGuide
+            ? `${notes ? `${notes} · ` : ""}Guide language: ${guideLanguage}`
+            : notes,
           payOption,
         }),
       });
@@ -469,23 +476,39 @@ export function BookingForm({
         </div>
 
         {guides.length > 0 && (
-          <div>
-            <label htmlFor="bf-guide" className="field-label">
-              Add a local guide (optional)
+          <div className="rounded-2xl border border-forest/10 bg-cream-deep/40 p-4">
+            <label className="flex items-center gap-3 text-sm font-semibold text-forest">
+              <input
+                type="checkbox"
+                checked={needGuide}
+                onChange={(e) => setNeedGuide(e.target.checked)}
+                className="h-4 w-4 accent-forest"
+              />
+              I need a local guide
             </label>
-            <select
-              id="bf-guide"
-              value={guideId}
-              onChange={(e) => setGuideId(e.target.value)}
-              className="field"
-            >
-              <option value="">No guide — driver-guide included</option>
-              {guides.map((g) => (
-                <option key={g.id} value={g.id}>
-                  {g.name} · {g.languages} · {formatINR(g.ratePerDay)}/day
-                </option>
-              ))}
-            </select>
+            {needGuide && (
+              <div className="mt-3">
+                <label htmlFor="bf-guide-language" className="field-label">
+                  Guide language
+                </label>
+                <select
+                  id="bf-guide-language"
+                  value={guideLanguage}
+                  onChange={(e) => setGuideLanguage(e.target.value)}
+                  className="field mt-1.5"
+                >
+                  {["English", "Malayalam", "Tamil", "Hindi"].map((language) => (
+                    <option key={language} value={language}>
+                      {language}
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-2 text-[11px] leading-5 text-moss">
+                  We&apos;ll match you with a guide who speaks your language. The day rate is
+                  added to your total below.
+                </p>
+              </div>
+            )}
           </div>
         )}
 
