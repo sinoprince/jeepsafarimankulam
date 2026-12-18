@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
+import { publicBase } from "@/lib/request-site";
 
 export const dynamic = "force-dynamic";
 
-export default function robots(): MetadataRoute.Robots {
-  const base = site.url.replace(/\/$/, "");
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const base = await publicBase();
 
   return {
     rules: [

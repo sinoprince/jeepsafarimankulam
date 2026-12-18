@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
-import { site } from "@/lib/site";
+import { publicBase } from "@/lib/request-site";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = site.url.replace(/\/$/, "");
+  const base = await publicBase();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${base}/`, changeFrequency: "weekly", priority: 1 },
