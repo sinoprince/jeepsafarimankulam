@@ -14,12 +14,10 @@
       "service": "jeepsafarimankulam"
     }
   ],
-  "routes": [
-    {
-      "pattern": "book.mankulam.online",
-      "custom_domain": true
-    }
-  ],
+  // book.mankulam.online is added in the Cloudflare dashboard once the
+  // mankulam.online zone exists in this account. Keeping a route here makes
+  // `wrangler deploy` fail with "zone does not exist", so it is omitted.
+  // "routes": [{ "pattern": "book.mankulam.online", "custom_domain": true }],
   "d1_databases": [
     {
       "binding": "DB",
