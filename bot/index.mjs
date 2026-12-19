@@ -7,7 +7,6 @@ import qrcode from "qrcode-terminal";
 import QRCode from "qrcode";
 import fs from "node:fs";
 import { api, hasApiKey, postStatus } from "./shared.mjs";
-import { startInstagramBot } from "./instagram.mjs";
 
 const AUTH_DIR = process.env.AUTH_DIR || "./auth";
 const PER_JID_PER_MIN = Number(process.env.BOT_PER_JID_PER_MIN || 12);
@@ -162,10 +161,15 @@ async function start() {
   }, 5000);
 }
 
-// WhatsApp and Instagram share one always-on process.
-startInstagramBot().catch((error) => {
-  console.error("[instagram] stopped:", error.message);
-});
+// Instagram needs Chromium (~2 GB). On small/free hosts set
+// ENABLE_INSTAGRAM=false to run the WhatsApp bot alone.
+if (process.env.ENABLE_INSTAGRAM !== "false") {
+  import("./instagram.mjs")
+    .then(({ startInstagramBot }) => startInstagramBot())
+    .catch((error) => console.error("[instagram] stopped:", error.message));
+} else {
+  console.log("[instagram] disabled by ENABLE_INSTAGRAM=false");
+}
 
 start().catch((error) => {
   console.error("[whatsapp] failed:", error);
