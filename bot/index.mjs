@@ -6,6 +6,7 @@ import makeWASocket, {
 import qrcode from "qrcode-terminal";
 import QRCode from "qrcode";
 import fs from "node:fs";
+import http from "node:http";
 import { api, hasApiKey, postStatus } from "./shared.mjs";
 
 const AUTH_DIR = process.env.AUTH_DIR || "./auth";
@@ -175,3 +176,15 @@ start().catch((error) => {
   console.error("[whatsapp] failed:", error);
   process.exit(1);
 });
+
+// Render's free Web Service plan expects an HTTP port. The bot itself does not
+// need one, so expose a minimal health endpoint when PORT is set.
+const port = Number(process.env.PORT || 0);
+if (port) {
+  http
+    .createServer((_req, res) => {
+      res.writeHead(200, { "content-type": "text/plain" });
+      res.end("ok");
+    })
+    .listen(port, "0.0.0.0", () => console.log(`[health] listening on ${port}`));
+}
