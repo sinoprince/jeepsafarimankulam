@@ -6,10 +6,9 @@ import makeWASocket, {
 import qrcode from "qrcode-terminal";
 import QRCode from "qrcode";
 import fs from "node:fs";
-import path from "node:path";
+import { api, hasApiKey, postStatus } from "./shared.mjs";
+import { startInstagramBot } from "./instagram.mjs";
 
-const API = process.env.BOT_API_URL || "http://app:3000";
-const KEY = process.env.BOT_API_KEY || "";
 const AUTH_DIR = process.env.AUTH_DIR || "./auth";
 const PER_JID_PER_MIN = Number(process.env.BOT_PER_JID_PER_MIN || 12);
 const GLOBAL_PER_MIN = Number(process.env.BOT_GLOBAL_PER_MIN || 60);
@@ -36,37 +35,13 @@ function allowed(jid) {
   return true;
 }
 
-async function api(pathname, options = {}) {
-  const res = await fetch(`${API}${pathname}`, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${KEY}`,
-      ...(options.headers || {}),
-    },
-  });
-  if (!res.ok) throw new Error(`${pathname} -> ${res.status}`);
-  return res.json();
-}
-
-async function postStatus(body) {
-  try {
-    await api("/api/bot/status", {
-      method: "POST",
-      body: JSON.stringify(body),
-    });
-  } catch (error) {
-    console.error("Status update failed:", error.message);
-  }
-}
-
 async function sendText(sock, jid, text) {
   await sock.sendMessage(jid, { text });
   await new Promise((r) => setTimeout(r, MIN_GAP_MS));
 }
 
 async function start() {
-  if (!KEY) {
+  if (!hasApiKey()) {
     console.error("BOT_API_KEY is required");
     process.exit(1);
   }
@@ -187,7 +162,12 @@ async function start() {
   }, 5000);
 }
 
+// WhatsApp and Instagram share one always-on process.
+startInstagramBot().catch((error) => {
+  console.error("[instagram] stopped:", error.message);
+});
+
 start().catch((error) => {
-  console.error("Bot failed:", error);
+  console.error("[whatsapp] failed:", error);
   process.exit(1);
 });

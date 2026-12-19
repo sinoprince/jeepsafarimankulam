@@ -39,18 +39,6 @@ services:
     depends_on:
       - app
 
-  instagram-bot:
-    build: ./bot-instagram
-    container_name: mankulam-instagram-bot
-    restart: on-failure
-    env_file:
-      - .env
-    environment:
-      BOT_API_URL: "${BOT_API_URL:-http://app:3000}"
-      BOT_API_KEY: "${BOT_API_KEY}"
-    depends_on:
-      - app
-
 volumes:
   mankulam-data:
   bot-auth:
