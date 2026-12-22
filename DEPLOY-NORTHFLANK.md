@@ -416,7 +416,7 @@ server-only values only need a restart.
 | Build fails at `npm ci` | Commit an up-to-date `package-lock.json`; do not edit it by hand. |
 | `Unable to open database file` | Volume is missing or not mounted at `/data`; check `DATABASE_URL=file:/data/mankulam.db`. |
 | Health check fails on first deploy | Raise initial delay to `120s`; check runtime logs for seed errors. |
-| Site loads but links point to `localhost:3000` | `NEXT_PUBLIC_APP_URL` was missing at build time; add the build argument and rebuild. |
+| Site loads but links point to `your public domain` | `NEXT_PUBLIC_APP_URL` was missing at build time; add the build argument and rebuild. |
 | 502 / connection refused | The app is not listening on port `3000`; check the service port and logs. |
 | Out of memory during requests | Move from `nf-compute-20` to `nf-compute-50` or higher. |
 | Domain stays pending | Cloudflare proxy is on; set the record to **DNS only**, confirm the CNAME target, and wait for propagation. |

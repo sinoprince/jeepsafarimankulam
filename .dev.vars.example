@@ -2,8 +2,8 @@
 # Copy this file to `.dev.vars` and fill in the values.
 # Do not commit `.dev.vars`.
 
-APP_URL="http://localhost:3000"
-NEXT_PUBLIC_APP_URL="http://localhost:3000"
+APP_URL="https://book.mankulam.online"
+NEXT_PUBLIC_APP_URL="https://book.mankulam.online"
 
 ADMIN_EMAIL="owner@mankulam.online"
 ADMIN_PASSWORD="change-this-to-a-strong-password"

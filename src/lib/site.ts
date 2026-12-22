@@ -30,7 +30,7 @@ export const site = {
   address:
     process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
     "Mankulam, Munnar, Idukki, Kerala 685565",
-  instagram: "https://instagram.com/mankulam.online",
+  instagram: "https://instagram.com/jeepsafarimankulam",
   advancePercent: Number(process.env.NEXT_PUBLIC_ADVANCE_PERCENT || "20"),
   founded: 2016,
 } as const;
@@ -67,6 +67,8 @@ export const categoryMeta: Record<
 
 export const navLinks = [
   { href: "/experiences", label: "Experiences" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/routes", label: "Route Maps" },
   { href: "/jeep-safari", label: "Jeep Safari" },
   { href: "/feedback", label: "Reviews" },
   { href: "/about", label: "Our Story" },

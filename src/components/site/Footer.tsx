@@ -5,6 +5,7 @@ import { site, waLink } from "@/lib/site";
 
 const explore = [
   { href: "/experiences", label: "All experiences" },
+  { href: "/routes", label: "Route maps" },
   { href: "/jeep-safari", label: "Jeep safari" },
   { href: "/about", label: "Our story" },
   { href: "/feedback", label: "Guest feedback" },

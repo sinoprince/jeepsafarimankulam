@@ -19,6 +19,8 @@ import { parseStringArray, splitParagraphs } from "@/lib/content";
 import { BookingForm } from "@/components/forms/BookingForm";
 import { PackageCard } from "@/components/site/PackageCard";
 import { FeedbackCard } from "@/components/site/FeedbackCard";
+import { RouteTimeline } from "@/components/site/RouteTimeline";
+import { getRoute } from "@/data/routes";
 
 type Params = { slug: string };
 
@@ -66,6 +68,7 @@ export default async function ExperiencePage({ params }: { params: Promise<Param
     }),
   ]);
 
+  const route = getRoute(pkg.slug);
   const highlights = parseStringArray(pkg.highlights);
   const includes = parseStringArray(pkg.includes);
   const excludes = parseStringArray(pkg.excludes);
@@ -185,6 +188,28 @@ export default async function ExperiencePage({ params }: { params: Promise<Param
               ))}
             </div>
           </div>
+
+          {route && (
+            <div className="border-t border-forest/10 py-8">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <span className="eyebrow">Route map · virtual tour</span>
+                  <h2 className="mt-3 font-display text-3xl text-forest">
+                    Every stop, with timings
+                  </h2>
+                </div>
+                <Link
+                  href="/routes"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:text-clay"
+                >
+                  All four routes <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+              <div className="mt-6 max-w-2xl">
+                <RouteTimeline stops={route.stops} />
+              </div>
+            </div>
+          )}
 
           {highlights.length > 0 && (
             <div className="border-t border-forest/10 py-8">

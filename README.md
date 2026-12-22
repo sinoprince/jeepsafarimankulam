@@ -51,8 +51,8 @@ npm.cmd run dev
 
 Open:
 
-- Site: <http://localhost:3000>
-- CRM: <http://localhost:3000/admin/login>
+- Site: <https://book.mankulam.online>
+- CRM: <https://book.mankulam.online/admin/login>
 
 The starter login is defined by `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`. **Change the password before the site goes live.**
 
@@ -244,7 +244,7 @@ The public site includes a concierge widget on every page (bottom-right). It nee
 - When a guest asks for a human, the bot pauses and the thread appears under **Needs human**. Replies sent from the CRM appear in the widget within about 5 seconds.
 - Bookings created in the widget appear in **Bookings** with source `website`, and the matching lead is created automatically.
 
-Try it locally: open `http://localhost:3000`, click **Ask us anything**, and send `hi`.
+Try it locally: open `https://book.mankulam.online`, click **Ask us anything**, and send `hi`.
 
 Limitations: the thread is tied to the browser session (clearing site data starts a new thread). The endpoint is rate-limited per IP, but it is still public — review new bookings before confirming them.
 
@@ -350,7 +350,7 @@ first deploy.
 Copy-Item .dev.vars.example .dev.vars   # then fill in values
 npm.cmd run cf:d1:migrate:local
 npm.cmd run cf:d1:seed:local
-npm.cmd run dev                        # http://localhost:3000
+npm.cmd run dev                        # https://book.mankulam.online
 npm.cmd run preview                    # production build in the Workers runtime
 ```
 
