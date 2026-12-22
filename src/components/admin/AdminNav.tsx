@@ -144,7 +144,7 @@ export function AdminNav({ counts }: { counts: AdminCounts }) {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="grid h-9 w-9 place-items-center rounded-full border border-cream/20"
+          className="grid h-11 w-11 place-items-center rounded-full border border-cream/20"
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
         >

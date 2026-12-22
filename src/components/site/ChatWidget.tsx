@@ -237,7 +237,7 @@ export function ChatWidget() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close chat"
-              className="grid h-9 w-9 place-items-center rounded-full text-cream/60 transition hover:bg-white/10 hover:text-cream"
+              className="grid h-11 w-11 place-items-center rounded-full text-cream/60 transition hover:bg-white/10 hover:text-cream"
             >
               <X className="h-4 w-4" />
             </button>
@@ -352,7 +352,7 @@ export function ChatWidget() {
                 href={waLink()}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-8 items-center gap-1 py-1 text-[10px] font-semibold text-forest transition hover:text-clay"
+                className="inline-flex min-h-10 items-center gap-1 py-1 text-[10px] font-semibold text-forest transition hover:text-clay"
               >
                 WhatsApp <ArrowUpRight className="h-2.5 w-2.5" />
               </a>

@@ -156,7 +156,7 @@ export default async function HomePage() {
         <div className="shell relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-end pb-14 pt-24 sm:min-h-[46rem] sm:justify-center sm:pb-24">
           <div className="max-w-3xl rise">
             <span className="eyebrow eyebrow-light">Mankulam · Munnar · Western Ghats</span>
-            <h1 className="display mt-5 text-[clamp(3.6rem,8.5vw,7.4rem)] text-cream">
+            <h1 className="display mt-5 text-[clamp(2.8rem,8.5vw,7.4rem)] text-cream">
               <span className="block">Go where</span>
               <span className="block text-gold">the road ends.</span>
             </h1>

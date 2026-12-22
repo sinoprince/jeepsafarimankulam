@@ -412,6 +412,29 @@
   }
 }
 
+/* Comfortable tap targets on phones and tablets */
+@media (max-width: 1023px), (pointer: coarse) {
+  .field,
+  .btn {
+    min-height: 44px;
+  }
+
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  footer a[aria-label] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  header a[href^="tel:"] {
+    min-height: 44px;
+  }
+}
+
 /*
  * Keep the floating concierge out of the full-screen mobile menu.
  * This lives outside @layer components so it outranks the `flex` utility
