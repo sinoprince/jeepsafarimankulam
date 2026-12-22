@@ -36,6 +36,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly" as const,
         priority: 0.8,
       })),
+      ...packages.map((pkg) => ({
+        url: `${base}/routes/${pkg.slug}`,
+        lastModified: pkg.updatedAt,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
     ];
   } catch {
     return staticRoutes;

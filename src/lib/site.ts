@@ -68,7 +68,6 @@ export const categoryMeta: Record<
 export const navLinks = [
   { href: "/experiences", label: "Experiences" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/routes", label: "Route Maps" },
   { href: "/jeep-safari", label: "Jeep Safari" },
   { href: "/feedback", label: "Reviews" },
   { href: "/about", label: "Our Story" },
